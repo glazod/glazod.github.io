@@ -4,63 +4,9 @@
   <meta charset="UTF-8">
   <title>Lazo - AuditBoard Aging</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
-    body {
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
-    background-color: #f9f9f9;
-    margin: 0; /* remove default body margin */
-  }
-
-  .container {
-    margin: 0 auto;
-    padding: 2rem;
-  }
-
-  @media (min-width: 768px) {
-    .container {
-    max-width: 960px;
-    }
-  }
-
-    h2 {
-      margin-top: 1.5rem;   /* or whatever fits your design */
-      margin-bottom: 0.5rem; /* tighten gap before <p> */
-    }
-
-    p {
-      margin-top: 0;        /* remove default top margin */
-      margin-bottom: 1rem;  /* keep some spacing below */
-    }
-
-    h1, h2 {
-      color: #2c3e50;
-    }
-    h1 {
-      margin-top: 5rem;
-      margin-bottom: 0.2rem;
-    }
-    .meta {
-      font-size: 0.9rem;
-      color: #555;
-      margin-bottom: 1.5rem;
-    }
-    .toc ul {
-      padding-left: 1.5rem;
-    }
-    .toc a {
-      text-decoration: none;
-      color: #3498db;
-    }
-    .toc a:hover {
-      text-decoration: underline;
-    }
-    section {
-      margin-top: 1rem;
-    }
-  </style>
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/utilities.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/utilities.css" />
+  <link rel="stylesheet" href="css/case-study.css" />
 </head>
 
 <body>
@@ -68,7 +14,7 @@
       <nav class="navbar">
         <div class="container">
           <!-- Logo -->
-          <h4 id="logo">
+          <h1 id="logo">
             <a href="https://daniellazo.com"
               ><img src="./assets/logo.png" alt="Your Logo"
             /></a>
@@ -76,8 +22,8 @@
         <!-- Navbar links -->
           <ul class="nav-menu">
             <li><a class="nav-link" href="about.html">About</a></li>
-            <li><a class="nav-link" href="https://daniellazo.com/#projects">Projects</a></li>
-            <!--<li><a class="nav-link" href="#blog">BLOG</a></li>-->
+            <li><a class="nav-link" href="projects.html">Projects</a></li>
+            <li><a class="nav-link" href="insights.html">Insights</a></li>
             <li><a class="nav-link" href="https://linkedin.com/in/lazodaniel">LinkedIn</a></li>
             <li>
               <a
@@ -142,6 +88,7 @@
     <p>Hyperion Financial Management is a product by Oracle that is used to report on actuals.
 The system is accessed by users mostly via Excel, where an add-on called SmartView
 allows for retrieval of data from the system.</p>
+  </section>
 
   <section id="expected-outcome">
     <h2>Expected Outcome</h2>
@@ -150,14 +97,14 @@ allows for retrieval of data from the system.</p>
 
   <section id="key-challenges">
     <h2>Key Challenges</h2>
-    <p>Dashboard cannot tap into an Excel SmartView retrieve. Hierarchy structure for more than 2,000 legal entities is quite complex. To retrieve data, the user must provide values for eleven parameters. Data is then retrieved via a formula that points to the parameters.
+    <p>Dashboard cannot tap into an Excel SmartView retrieve. Hierarchy structure for more than 2,000 legal entities is quite complex. To retrieve data, the user must provide values for eleven parameters. Data is then retrieved via a formula that points to the parameters.</p>
 
     <ul>
         <li>Example formula:<br>
 =ROUND(HsGetValue(INPUT!$B$17,&quot;Entity#&quot;&amp;$A$5&amp;&quot;;Scenario#&quot;&amp;AA$5&amp;&quot;;Period#&quot;&amp;
 AA$11&amp;&quot;;Year#&quot;&amp;AA$10&amp;&quot;;View#&quot;&amp;AA$6&amp;&quot;;Account#&quot;&amp;$A13&amp;&quot;;Custom1#&quot;&amp;$C13&amp;&quot;;Cu
 stom2#&quot;&amp;$D13&amp;&quot;;Custom3#&quot;&amp;$E13&amp;&quot;;Custom4#&quot;&amp;$F13&amp;&quot;;ICP#&quot;&amp;$B13&amp;&quot;;Value#&quot;&amp;$A
-$4&amp;&quot;;&quot;)/$C$1,0)/1000</p></li>
+$4&amp;&quot;;&quot;)/$C$1,0)/1000</li>
     </ul>
   </section>
 
@@ -169,13 +116,12 @@ $4&amp;&quot;;&quot;)/$C$1,0)/1000</p></li>
   <section id="development">
     <h2>Development</h2>
     <p>Hierarchy for entities and accounts was flattened via two dataflows, then connected to a bulk extract of the system that pulls in [Eliminations]. A complex but robust logic was applied to take into account Eliminations at the parent level and aggregate up in the hierarchy ensuring that numbers are not double counted.</p>
-    <p> 
  </section>
 
  <section id="impact">
   <h2>Business Impact</h2>
   <ul>
-    <li>- Standardized financial reporting at the WHQ FP&A level.
+    <li>- Standardized financial reporting at the WHQ FP&A level.</li>
     <li>- Reduced manual data preparation during close cycles.</li>
     <li>- Enabled governed self-service analytics for global FP&A users.</li>
     <li>- Shifted reporting focus from data retrieval to performance analysis.</li>
@@ -185,5 +131,6 @@ $4&amp;&quot;;&quot;)/$C$1,0)/1000</p></li>
 </section>
 
 </div>
+<script src="js/script.js"></script>
 </body>
 </html>
