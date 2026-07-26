@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<div class="container article">
+  <h1>{{ page.title }}</h1>
+  <div class="meta">
+    <span class="insight-tag">{{ page.pillar }}</span>
+    {{ page.date | date: "%B %-d, %Y" }} &middot; {{ page.word_count | plus: 199 | divided_by: 200 }} min read
+  </div>
+
+  {{ content }}
+</div>

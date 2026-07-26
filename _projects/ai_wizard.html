@@ -1,0 +1,113 @@
+---
+title: "Internal Audit Walkthrough Wizard"
+description: "Internal Audit AI Policy & Walkthrough Assistant"
+image: "/assets/project/project-wizard.png"
+category: "Enterprise AI"
+tags: ["AI", "Automation"]
+tools: ["Copilot Studio", "Power Automate"]
+date: 2025-10-28
+developed: "2025"
+last_updated: "2025"
+---
+<section class="toc">
+  <h2>📑 Table of Contents</h2>
+  <ul>
+    <li><a href="#executive-summary">1. Executive Summary</a></li>
+    <li><a href="#system-overview">2. System Overview</a></li>
+    <li><a href="#problem-statement">3. Problem Statement</a></li>
+    <li><a href="#expected-outcome">4. Expected Outcome</a></li>
+    <li><a href="#key-challenges">5. Key Challenges</a></li>
+    <li><a href="#solution-architecture">6. Solution Architecture</a></li>
+    <li><a href="#development">7. Development</a></li>
+    <li><a href="#impact">8. Impact</a></li>
+    <li><a href="#next-steps">9. Next Steps</a></li>
+  </ul>
+</section>
+
+<section id="executive-summary">
+  <h2>Executive Summary</h2>
+  <p>
+    The Internal Audit Walkthrough Wizard is an AI-powered assistant deployed within Microsoft Teams to support Finance and Operations auditors during control walkthrough preparation. The solution leverages enterprise policy documentation and SOX control data to generate structured, contextual guidance in seconds — reducing administrative burden and improving audit consistency.
+  </p>
+</section>
+
+<section id="system-overview">
+  <h2>System Overview</h2>
+  <p>
+    The agent integrates with a centralized SharePoint policy repository and utilizes automated flows to retrieve the latest SOX control inventory from a structured online dataset. Based on user-selected audit areas, the solution surfaces applicable controls and generates walkthrough questions aligned to associated risks and policies.
+  </p>
+  <p>
+    The architecture intentionally separates deterministic control retrieval from generative AI question development to maintain reliability and governance.
+  </p>
+</section>
+
+<section id="problem-statement">
+  <h2>Problem Statement</h2>
+  <p>
+    Staff auditors are routinely assigned new entities and multiple in-scope areas each month. For every walkthrough, they must manually identify applicable controls, reference relevant policies, and draft structured questions — a repetitive and time-consuming administrative process.
+  </p>
+  <p>
+    For the auditor, this meant lost preparation time.
+    For audit leadership, it meant inconsistent walkthrough quality across regions.
+    For the organization, it created variability in control execution and documentation rigor.
+  </p>
+  <p>
+    A scalable, governed AI solution was needed to standardize walkthrough preparation while preserving audit quality and control accuracy.
+  </p>
+</section>
+
+<section id="expected-outcome">
+  <h2>Expected Outcome</h2>
+  <p>
+    Deploy an AI-enabled assistant capable of delivering relevant controls, associated risks, policy references, and structured walkthrough questions within seconds — enabling auditors to focus on analysis rather than administrative preparation.
+  </p>
+</section>
+
+<section id="key-challenges">
+  <h2>Key Challenges</h2>
+  <ul>
+    <li>Ensuring AI-generated output remained accurate and consistent within a controls-driven environment.</li>
+    <li>Maintaining governance and traceability over which controls were surfaced.</li>
+    <li>Balancing automation with audit reliability and regulatory expectations.</li>
+  </ul>
+
+  <p>
+    To address model trust concerns, a structured user selection framework was implemented. Controls are retrieved deterministically through automated workflows, while generative AI is used solely for contextual question development — ensuring consistency and minimizing hallucination risk.
+  </p>
+</section>
+
+<section id="solution-architecture">
+  <h2>Solution Architecture</h2>
+  <p>
+    The solution integrates Microsoft Teams, SharePoint document repositories, automated data flows, and Copilot Studio AI capabilities into a governed orchestration layer. Deterministic control mapping is executed via workflow automation, while AI augmentation generates contextualized walkthrough prompts.
+  </p>
+  <p><em>Diagram coming soon.</em></p>
+</section>
+
+<section id="development">
+  <h2>Development Approach</h2>
+  <p>
+    The solution was designed, developed, tested, and deployed over a six-week period. User testing focused on consistency, clarity of control mapping, and relevance of generated walkthrough prompts.
+  </p>
+  <p>
+    The final deployment enabled auditors to interact directly with the assistant through Microsoft Teams without requiring additional training or system access.
+  </p>
+</section>
+
+<section id="impact">
+  <h2>Business Impact</h2>
+  <ul>
+    <li>Reduced walkthrough preparation time by approximately 30 minutes per audit area.</li>
+    <li>Standardized control identification across regions and audit teams.</li>
+    <li>Improved consistency in walkthrough documentation and questioning structure.</li>
+    <li>Freed auditor capacity to focus on risk analysis and value-added insights.</li>
+    <li>Established a foundation for scalable AI adoption within Internal Audit.</li>
+  </ul>
+</section>
+
+<section id="next-steps">
+  <h2>Next Steps</h2>
+  <p>
+    As agentic capabilities mature, the Walkthrough Wizard is positioned for migration to a more advanced Copilot web-based framework with expanded prompt orchestration, enhanced retrieval mechanisms, and deeper integration into audit workflows.
+  </p>
+</section>

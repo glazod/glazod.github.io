@@ -103,6 +103,21 @@ h2::selection {
   max-width: 700px;
 }
 
+/* Section call-to-action button wrapper (home page section previews) */
+.section-cta {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+/* Full listing pages (projects.html, insights.html) */
+.article-list {
+  margin-top: 8rem;
+}
+
+.controls {
+  margin: 2rem 0;
+}
+
 /* Project cards */
 .card {
   padding: 1rem;
@@ -153,4 +168,107 @@ h2::selection {
 .project-info {
   position: relative;
   z-index: 2;      /* ensures text sits above clickable layer */
+}
+
+/* Article content (project case studies & insight posts) */
+.article {
+  margin-top: 8rem;
+  padding-bottom: 4rem;
+}
+
+.article p,
+.article > ul,
+.article section > ul,
+.article .meta {
+  max-width: var(--width-small);
+}
+
+.article h1 {
+  font-size: 2rem;
+  margin-bottom: 0.3rem;
+}
+
+.article h2 {
+  font-size: 1.35rem;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.article h3 {
+  font-size: 1.1rem;
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.article p {
+  margin-bottom: 1rem;
+}
+
+.article ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.article li {
+  margin-bottom: 0.4rem;
+}
+
+.article img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 0 auto;
+  display: block;
+}
+
+.article .meta {
+  font-size: 0.9rem;
+  opacity: 0.7;
+  margin-bottom: 2rem;
+}
+
+.article section {
+  margin-top: 2rem;
+}
+
+.article .toc {
+  background: var(--card-background);
+  border-radius: 8px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 1rem;
+}
+
+.article .toc h2 {
+  margin-top: 0;
+}
+
+.article .toc ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.article .toc a {
+  color: var(--primary-color);
+  font-weight: var(--weight-semibold);
+}
+
+.article .toc a:hover {
+  text-decoration: underline;
+}
+
+.article .insight-tag {
+  display: inline-block;
+  background: var(--primary-color);
+  color: white;
+  font-size: 0.7rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 20px;
+  margin-right: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .article {
+    margin-top: 6rem;
+  }
 }

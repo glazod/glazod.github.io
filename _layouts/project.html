@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<div class="container article">
+  <h1>{{ page.title }}</h1>
+  <div class="meta">
+    <strong>Developed:</strong> {{ page.developed }}<br>
+    <strong>Last Updated:</strong> {{ page.last_updated }}<br>
+    <strong>Annual Time Saved:</strong> {{ page.time_saved | default: "TBD" }}<br>
+    <strong>Annual Cost Savings:</strong> {{ page.cost_savings | default: "TBD" }}
+  </div>
+
+  {{ content }}
+</div>
