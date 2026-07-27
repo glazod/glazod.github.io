@@ -170,6 +170,7 @@ h2::selection {
 .project-info {
   position: relative;
   z-index: 2;      /* ensures text sits above clickable layer */
+  pointer-events: none;
 }
 
 /* Article content (project case studies & insight posts) */

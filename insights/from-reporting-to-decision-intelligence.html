@@ -47,7 +47,76 @@
     January 15, 2026 &middot; 8 min read
   </div>
 
-  <p><em>This article is coming soon — check back shortly.</em></p>
+  <p>
+    A well-built dashboard answers a specific question extremely well: what happened? It's precise, it's fast, and it replaced a genuinely painful era of manual data pulls and static slide decks. But "what happened" is a backward-looking question, and most of the decisions finance teams actually need to make are forward-looking. That gap — between what a dashboard tells you and what a decision requires — is where I think the next real wave of finance transformation is headed.
+  </p>
+
+  <h2>The Limits of the Static Dashboard</h2>
+  <p>
+    I've built a lot of dashboards, and I believe in them — they solved a real problem, replacing hours of manual reconciliation with a single source of truth people could actually trust. But even a great dashboard has a structural limit: it reports on a period that's already closed. By the time the variance shows up on the screen, the decision that caused it was already made, weeks or a month earlier.
+  </p>
+  <p>
+    That's fine for compliance and for understanding history. It's a weak foundation for steering a business. A dashboard can tell you that regional spend was 12% over budget last month. It generally can't tell you, three weeks earlier, that spend was trending toward that outcome and here's the specific driver worth intervening on. The difference between those two things is the difference between reporting and decision intelligence.
+  </p>
+
+  <h2>What Decision Intelligence Actually Requires</h2>
+  <p>
+    Decision intelligence isn't a product you buy — it's a capability you build, and it rests on a few things a traditional reporting stack usually doesn't have in place. First, data that's current enough to be actionable, not just accurate enough to be defensible after the fact. A number that's perfectly correct three weeks late is often less useful than a directionally right number available today.
+  </p>
+  <p>
+    Second, it requires models that don't just describe the past but flag where the present is heading — even simple ones. A threshold-based alert that flags an account trending toward an overspend, or a model that surfaces which vendors are showing early signs of the pattern that historically preceded a duplicate payment, delivers more decision value than another static report nobody was waiting on.
+  </p>
+  <p>
+    Third, and most often skipped, it requires the analytics to be embedded at the point of decision rather than living in a separate tool someone has to remember to check. The most effective monitoring systems I've built succeeded not because the underlying math was novel, but because the flag showed up inside the workflow the reviewer was already using, at the moment the decision was actually being made.
+  </p>
+
+  <h2>Where Finance Teams Should Start</h2>
+  <p>
+    None of this requires an enterprise AI platform to begin. It requires picking one recurring decision — a specific approval, a specific monthly review, a specific escalation — and asking what information, delivered how early and in what place, would have changed how it was made last time. That's a narrower question than "how do we modernize our reporting," and it's a much more useful one, because it produces something concrete instead of another strategy document.
+  </p>
+  <p>
+    From there, the pattern that's worked well for me is to separate the deterministic part from the judgment part explicitly. The deterministic part — pulling the data, applying the threshold, flagging the exception — can be automated with high confidence. The judgment part — deciding what to do about the flag — stays with a person, but now that person is spending their attention on the ten transactions that matter instead of the ten thousand that don't.
+  </p>
+
+  <h2>A Concrete Example</h2>
+  <p>
+    Take a duplicate payment review, a control most finance and audit teams run in some form. The traditional reporting version of this control produces a monthly report of potential duplicates, generated after the payments have already gone out, reviewed by someone whose job is to explain what already happened. By the time anything is flagged, the money has left the building and recovery becomes its own project.
+  </p>
+  <p>
+    A decision-intelligence version of the same control looks structurally different, even though the underlying logic — matching vendor, amount, and date within a tolerance window — isn't dramatically more sophisticated. The difference is timing and placement: the check runs continuously rather than monthly, and it surfaces inside the approval workflow before the second payment is released rather than in a report after the fact. The analytical complexity barely changed. The decision value changed enormously, because the flag arrived before the outcome instead of after it. That's usually the actual unlock — not a smarter model, but the same model delivered early enough and in the right place to change what happens next.
+  </p>
+
+  <h2>Measuring Whether It's Working</h2>
+  <p>
+    One practical trap I'd warn finance teams against: measuring a decision-intelligence initiative with reporting-era metrics. Dashboard adoption gets measured in views and logins, which makes sense for something people are meant to check periodically. A decision-intelligence tool embedded in a workflow should barely register as a "visit" at all — its value shows up as changed decisions, not increased traffic to a report. If a duplicate-payment flag prevents the payment before it happens, that's a success with almost no dashboard views attached to it, and a team still measuring success by login counts will conclude the tool isn't being used.
+  </p>
+  <p>
+    The metrics that actually matter are closer to: how many decisions were changed or accelerated because of an early signal, how much earlier the organization caught an issue compared to the old reporting cadence, and how much analyst time moved from producing information to acting on it. Those are harder to measure cleanly than a login count, which is exactly why they get skipped — but they're the only ones that tell you whether the transformation actually changed how decisions get made, or just changed what the reports look like.
+  </p>
+
+  <h2>The Cultural Shift Underneath the Technical One</h2>
+  <p>
+    The harder part of this transition usually isn't technical. It's that reporting culture and decision-intelligence culture reward different things. Reporting culture rewards being right about what already happened. Decision-intelligence culture requires being comfortable acting on a directionally strong signal before it's fully confirmed — and building enough trust in the underlying model that "directionally strong" is treated as useful rather than suspicious.
+  </p>
+  <p>
+    That trust doesn't come from a better algorithm. It comes from transparency about how the signal is built, and from a track record of the model being right often enough, and wrong in explainable enough ways, that people stop double-checking it against the old process every time. Finance teams that get this right don't abandon reporting — they keep it for what it's genuinely good at, historical accuracy and compliance, and build decision intelligence alongside it for everything that actually needs to happen before the period closes, not after.
+  </p>
+
+  <h2>Organizational Readiness Matters More Than Technical Readiness</h2>
+  <p>
+    I've seen finance teams with genuinely sophisticated analytics capability fail to get any decision-intelligence value out of it, for reasons that had nothing to do with the technology. The signal was accurate. The workflow integration was clean. What was missing was an organization willing to change a decision based on a flag that arrived before the traditional process would have surfaced the same issue. If the culture still requires waiting for the monthly report to "confirm" what the real-time signal already showed, the real-time signal isn't actually changing anything — it's just an early preview of a decision that's still being made on the old cadence.
+  </p>
+  <p>
+    That's a leadership problem before it's a technical one. It requires someone senior enough to say, explicitly, that acting on a well-calibrated early signal is expected and supported, even on the occasions it turns out to be a false alarm. Without that explicit permission, the safest career move for anyone downstream is to wait for the familiar confirmation, and the decision-intelligence investment quietly reverts to being an expensive reporting tool.
+  </p>
+
+  <h2>Starting Small Without Staying Small</h2>
+  <p>
+    None of this argues for a big-bang transformation of the entire finance reporting stack. The teams that get this right tend to prove the model on one decision, one control, one workflow — the duplicate-payment example is a good first candidate precisely because it's narrow, measurable, and low-risk to get slightly wrong. What separates a real transformation from a permanent pilot is what happens after that first success: whether the organization deliberately identifies the next decision worth upgrading, or whether the one working example just becomes a nice case study that never gets repeated.
+  </p>
+  <p>
+    The finance functions that build a genuine decision-intelligence capability, rather than one good tool, are the ones that treat the first success as a template rather than a finish line — the same separation of deterministic and judgment work, the same embedding at the point of decision, applied deliberately to the next recurring decision, and the one after that. It's a slower path than a single flashy platform rollout. It's also the one that actually compounds.
+  </p>
   </div>
 
   <!-- Footer -->

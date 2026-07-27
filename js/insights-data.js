@@ -10,7 +10,7 @@ const insights = [
     pillar: "Enterprise AI",
     tags: ["AI", "Finance"],
     date: "2026-02-10",
-    wordCount: 1420
+    wordCount: 1652
   },
   {
     title: "Why Most Internal Transformation Projects Fail",
@@ -19,7 +19,7 @@ const insights = [
     pillar: "Execution & Delivery",
     tags: ["AI", "Finance", "Leadership"],
     date: "2026-02-05",
-    wordCount: 1420
+    wordCount: 1560
   },
   {
     title: "Comfort vs Growth in Corporate Careers",
@@ -28,7 +28,7 @@ const insights = [
     pillar: "Career Strategy",
     tags: ["AI", "Finance", "Leadership"],
     date: "2026-01-28",
-    wordCount: 1420
+    wordCount: 1551
   },
   {
     title: "Scaling Data Functions Without Chaos",
@@ -37,7 +37,7 @@ const insights = [
     pillar: "Organizational Design",
     tags: ["AI", "Finance", "Leadership"],
     date: "2026-01-20",
-    wordCount: 1420
+    wordCount: 1547
   },
   {
     title: "From Reporting to Decision Intelligence",
@@ -46,6 +46,6 @@ const insights = [
     pillar: "Finance Transformation",
     tags: ["AI", "Finance", "Leadership"],
     date: "2026-01-15",
-    wordCount: 1420
+    wordCount: 1489
   }
 ];

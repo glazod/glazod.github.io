@@ -383,6 +383,7 @@ body {
 .insight-content {
   position: relative;
   z-index: 2;
+  pointer-events: none;
 }
 
 .insight-content h3 {

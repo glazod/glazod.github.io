@@ -47,7 +47,79 @@
     January 20, 2026 &middot; 8 min read
   </div>
 
-  <p><em>This article is coming soon — check back shortly.</em></p>
+  <p>
+    Every data function I've seen scale from "one person building dashboards" to "a real capability serving an enterprise" goes through the same uncomfortable middle phase. The early tools that made the individual so effective — a personal folder structure, a handful of undocumented Power BI models, a set of conventions that live entirely in one person's head — become exactly what threatens to break the function once more than one or two people depend on them.
+  </p>
+
+  <h2>The Symptoms of Scaling Without Structure</h2>
+  <p>
+    The warning signs are usually visible well before anything actually breaks, if you know to look for them. Two analysts build the same metric two different ways because there was never a single definition to reference. A dashboard that worked fine for one region falls over silently when a second region's data doesn't match the assumptions baked into the model. The person who built the original solution becomes the permanent bottleneck for anything touching it, not because they're territorial, but because nobody else understands it well enough to safely change it.
+  </p>
+  <p>
+    None of these are technology problems, even though they show up as technology problems. They're structure problems. The tools scaled faster than the governance around them, and governance is the part that's much harder to bolt on after the fact than before.
+  </p>
+
+  <h2>Governance Is Not Bureaucracy</h2>
+  <p>
+    I want to be precise about what I mean by governance, because the word tends to trigger an allergic reaction in fast-moving analytics teams, and for a reasonable reason: bad governance really does slow things down for no benefit. Good governance is different. It's not a committee that approves every new report. It's a small set of standing decisions made once so they don't have to be re-litigated every time: what counts as the source of truth for a given metric, who owns a data model once it's built, what the minimum documentation bar is before something goes into production, how access gets granted and reviewed.
+  </p>
+  <p>
+    Made well, those decisions actually increase speed rather than reduce it, because they remove the friction of everyone independently re-deciding the same questions. The team spends less time debating whose number is right and more time building the next thing. Governance done well is closer to infrastructure than oversight — you barely notice it, and everything moves faster because it's there.
+  </p>
+
+  <h2>Building for the Team You'll Have, Not the One You Have</h2>
+  <p>
+    The mistake I see most often — and one I've had to correct in my own work — is building solutions sized for the current team rather than the team the function will need to become. When you're a team of one, a clever workaround that only you understand is a perfectly reasonable choice; the cost of that shortcut is fully internalized by the person who made it. The moment a second or third person joins, every one of those shortcuts becomes a shared liability, and the team inherits complexity nobody consciously chose.
+  </p>
+  <p>
+    The fix isn't to over-engineer everything from day one — that's its own failure mode, and it kills momentum just as effectively as no structure at all. The fix is to be deliberate about which decisions are cheap to change later and which aren't, and to spend your structure budget on the ones that aren't. Data model architecture, naming conventions, and access patterns are expensive to change later; the specific chart type on a report is not. Spend the up-front discipline where it actually compounds.
+  </p>
+
+  <h2>The Team Structure That Scales</h2>
+  <p>
+    Structure isn't only about the data — it's also about how the team itself is organized as it grows past one or two people. A common early mistake is organizing a growing data team purely around requests: whoever's free next picks up the next ticket, regardless of subject area. That feels efficient in the moment and becomes a liability quickly, because nobody develops deep enough context in any one domain to catch the subtle errors that domain knowledge would have flagged immediately.
+  </p>
+  <p>
+    The alternative that's worked better, in my experience, is organizing around domains as soon as the team is large enough to support it — one or two people who own a specific area deeply (procurement analytics, T&E, audit reporting, whatever the domain map looks like for the organization) rather than a generalist pool. Domain ownership does two things a request queue doesn't: it gives someone real accountability for the quality and coherence of that domain's data, and it gives the rest of the organization a clear person to go to instead of a ticket to file. Both matter more as the team scales, not less.
+  </p>
+
+  <h2>A Maturity Model, Roughly</h2>
+  <p>
+    If I had to sketch the stages a data function typically moves through, it would look something like this. Stage one is heroic: one person, deep tribal knowledge, fast but fragile, entirely dependent on that person's availability. Stage two is chaotic growth: more people added to keep up with demand, but still operating on stage-one conventions, which is where the symptoms described above start to appear. Stage three is where governance gets deliberately introduced — documented definitions, defined ownership, a real intake process — and it's usually the least fun stage, because it feels like the team is spending time on process instead of output. Stage four is where that investment pays off: the team can absorb new requests, new team members, and new complexity without a proportional increase in chaos, because the structure built in stage three is doing the work.
+  </p>
+  <p>
+    Most of the pain I've seen in growing data functions comes from skipping stage three because it doesn't feel urgent while stage two is still technically working. It always starts feeling urgent eventually — usually right around the first serious data quality incident that traces back to two people building the same metric two different ways. Investing in structure before that incident is a lot cheaper than rebuilding trust after it.
+  </p>
+
+  <h2>What This Looks Like in Practice</h2>
+  <p>
+    In practice, the transition from ad hoc to scalable usually comes down to a short list of unglamorous decisions, made early and made consistently:
+  </p>
+  <ul>
+    <li>One documented definition per metric, with a single owner accountable for it — not a spreadsheet everyone privately maintains their own version of.</li>
+    <li>Data models designed to survive organizational change (a new region, a new entity, a reorg) without requiring a rebuild, even if that means more up-front design time.</li>
+    <li>A minimum documentation standard before anything goes into production, so the function's institutional knowledge doesn't live entirely in one person's head.</li>
+    <li>A defined intake process for new requests, so growth gets absorbed by a structure rather than by whoever has the most free time that week.</li>
+  </ul>
+  <p>
+    None of this is about slowing a data function down in the name of process. It's about making sure the function can keep its speed as it grows, instead of quietly trading speed for chaos the moment it stops being one person's personal project. Tools alone don't transform an organization. The structure around the tools is what lets the transformation survive contact with scale.
+  </p>
+
+  <h2>Choosing Tools for the Function You're Building</h2>
+  <p>
+    A related mistake, close cousin to skipping governance, is picking tools based on what's fastest for a single skilled builder rather than what a growing team can maintain together. The scrappiest, most powerful individual setup — a dense web of interconnected models only one person fully understands — is often exactly the setup that becomes unmaintainable the moment that person is out sick, let alone when they leave. I've had to unwind exactly this kind of complexity more than once, and it's always more expensive than building it right the second time would have been.
+  </p>
+  <p>
+    The tooling decisions that have served me best over time favor transparency over cleverness: a data model a new analyst can understand by reading it, rather than one that requires an oral history from whoever built it. That sometimes means choosing the less elegant solution on purpose, because elegance that only one person can maintain isn't actually an asset to the organization — it's a liability wearing an asset's clothing, and it gets more expensive every month the team grows around it.
+  </p>
+
+  <h2>Hiring for the Next Stage, Not the Current One</h2>
+  <p>
+    The final piece of scaling well is hiring ahead of the structure you're building, not behind it. A team still operating in stage-one heroics tends to hire more people who are good at heroics — fast, resourceful, comfortable with ambiguity — because that's the skill the current pain points seem to call for. Those are valuable people, but a team of only that profile will rebuild the same fragility with more headcount attached to it.
+  </p>
+  <p>
+    What that team actually needs, once it's ready to move into governed, scalable structure, is at least one or two people whose strength is documentation, process design, and the unglamorous work of making other people's work maintainable — not because heroics stop mattering, but because a function that's only heroics never converts its early wins into a durable capability. Hiring for that balance before the team is drowning in the symptoms of skipping it is, in my experience, one of the highest-leverage and most consistently overlooked decisions a growing data leader makes.
+  </p>
   </div>
 
   <!-- Footer -->
