@@ -1,61 +1,45 @@
+// Hamburger menu, dark-mode toggle, and footer year.
 const hamburger = document.querySelector(".hamburger");
 const navMenu = document.querySelector(".nav-menu");
 
-hamburger.addEventListener("click", mobileMenu);
+if (hamburger && navMenu) {
+  hamburger.addEventListener("click", () => {
+    hamburger.classList.toggle("active");
+    navMenu.classList.toggle("active");
+  });
 
-function mobileMenu() {
-  hamburger.classList.toggle("active");
-  navMenu.classList.toggle("active");
+  document.querySelectorAll(".nav-link").forEach((link) =>
+    link.addEventListener("click", () => {
+      hamburger.classList.remove("active");
+      navMenu.classList.remove("active");
+    })
+  );
 }
 
-// Close navbar when link is clicked
-const navLink = document.querySelectorAll(".nav-link");
+// Dark mode toggle (no toggle switch is currently in the nav; guarded so
+// this stays harmless if one is never added, and works immediately if one is)
+const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
 
-navLink.forEach((n) => n.addEventListener("click", closeMenu));
-
-function closeMenu() {
-  hamburger.classList.remove("active");
-  navMenu.classList.remove("active");
-}
-
-// Event Listeners: Handling toggle event
-const toggleSwitch = document.querySelector(
-  '.theme-switch input[type="checkbox"]'
-);
-
-// Store color theme for future visits
 function switchTheme(e) {
-  if (e.target.checked) {
-    document.documentElement.setAttribute("data-theme", "dark");
-    localStorage.setItem("theme", "dark");
-  } else {
-    document.documentElement.setAttribute("data-theme", "light");
-    localStorage.setItem("theme", "light");
-  }
+  const theme = e.target.checked ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem("theme", theme);
 }
 
 if (toggleSwitch) {
   toggleSwitch.addEventListener("change", switchTheme, false);
 }
 
-// Save user preference on load
-
-const currentTheme = localStorage.getItem("theme")
-  ? localStorage.getItem("theme")
-  : null;
-
+const currentTheme = localStorage.getItem("theme");
 if (currentTheme) {
   document.documentElement.setAttribute("data-theme", currentTheme);
-
   if (currentTheme === "dark" && toggleSwitch) {
     toggleSwitch.checked = true;
   }
 }
 
-// Adding date
-
-let myDate = document.querySelector("#datee");
-
+// Footer year
+const myDate = document.querySelector("#datee");
 if (myDate) {
   myDate.innerHTML = new Date().getFullYear();
 }

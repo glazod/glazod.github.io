@@ -9,31 +9,31 @@ const allTags = [
     "All",
     ...new Set(insights.flatMap(insight => insight.tags))
   ];
-  
+
   // Render tag buttons
   allTags.forEach(tag => {
     const btn = document.createElement("button");
     btn.textContent = tag;
     btn.classList.add("tag-btn");
-  
+
     if (tag === "All") {
       btn.classList.add("active");
     }
-  
+
     btn.addEventListener("click", () => {
-  
+
       // Remove active class from all buttons
       document.querySelectorAll(".tag-btn").forEach(button =>
         button.classList.remove("active")
       );
-  
+
       // Add active class to clicked one
       btn.classList.add("active");
-  
+
       activeTag = tag;
       renderInsights();
     });
-  
+
     tagBar.appendChild(btn);
   });
 
@@ -54,6 +54,7 @@ function renderInsights() {
 
   const sortCriteria = sortSelect.value;
 
+  // "featured" = the order insights are listed in insights-data.js (no sort)
   if (sortCriteria === "newest") {
     filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
   }

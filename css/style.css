@@ -70,6 +70,9 @@ body {
   color: var(--text-color);
   font-family: "Raleway", sans-serif;
   line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 /* Navbar */
@@ -166,7 +169,7 @@ body {
 #projects {
   display: flex;
   flex-direction: column;
-  padding: 3rem 0;
+  padding: 3rem 2rem 1.5rem;
 }
 
 #projects .btn {
@@ -209,6 +212,7 @@ body {
 /* Footer */
 #footer {
   background: #111111;
+  margin-top: auto;
 }
 
 #footer .container {
@@ -217,7 +221,7 @@ body {
   align-items: center;
   justify-content: center;
   color: #ffffff;
-  padding: 2rem 0;
+  padding: 1rem 0;
   text-align: center;
 }
 
@@ -231,7 +235,7 @@ body {
 }
 
 #footer .social {
-  margin: 0.9rem 0;
+  margin: 0.5rem 0;
 }
 
 #footer .social img {
@@ -326,11 +330,6 @@ body {
     display: grid;
     grid-template-columns: 1fr;
   }
-
-  .header-container .btn {
-    border-radius: 5px;
-    width: 80%;
-  }
 }
 
 #solution-architecture img {
@@ -343,7 +342,14 @@ body {
 
 /* Insights Section */
 #insights-preview {
-  padding: 3rem 0;
+  padding: 1rem 2rem 3rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Contact */
+#contact {
+  padding: 1rem 2rem 3rem;
   display: flex;
   flex-direction: column;
 }

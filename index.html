@@ -1,61 +1,144 @@
----
-layout: default
-title: "Finance & Technology Transformation"
-description: "Portfolio Showcase"
-scripts:
-  - projects-data.js
-  - projects-render-home.js
-  - insights-data.js
-  - featured-render.js
----
-<header id="hero">
-  <!-- Hero section -->
-  <section class="header-container">
-    <img class="profile-image" src="/assets/profile-image.png" alt="" />
-    <h1>Daniel Lazo</h1>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <div class="content-text">
-      <h2>Finance & Technology Transformation</h2>
+    <!-- Primary Meta Tags -->
+    <title>Finance & Technology Transformation &mdash; Daniel Lazo</title>
+    <meta name="title" content="Finance & Technology Transformation &mdash; Daniel Lazo" />
+    <meta name="description" content="Portfolio Showcase" />
 
-      <p>
-        I design AI, Automation, and Analytics systems that modernize how Finance organizations operate, turning fragmented processes into scalable, data-driven ecosystems.
-      </p>
+    <!-- Link -->
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon/android-chrome-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon/android-chrome-512x512.png" />
+    <link rel="icon" type="image/x-icon" href="assets/favicon/favicon.ico" />
+    <link rel="manifest" href="assets/favicon/site.webmanifest" />
+    <link
+      rel="stylesheet"
+      href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"
+      integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/utilities.css" />
+  </head>
 
-      <br>
-      <a
-          href="mailto:lazodaniel93@gmail.com"
-          class="btn btn-secondary"
-          target="_blank"
-          >Connect With Me</a>
-    </div>
-  </section>
-</header>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="container">
+        <!-- Logo -->
+        <h1 id="logo">
+          <a href="index.html"><img src="assets/logo.png" alt="Your Logo"/></a>
+        </h1>
 
-<!-- Projects Preview -->
-<section id="projects" class="project-container container">
-  <div class="division"></div>
-  <div class="content-text">
-    <h2>Projects</h2>
-    <p>Check out some of my personal and paid projects</p>
-  </div>
-  <article id="projectsContainer" class="project"></article>
-  <div class="section-cta">
-    <a href="/projects.html" class="btn btn-primary">View All Projects</a>
-  </div>
-</section>
+        <!-- Navbar links -->
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="about-me/about.html">About</a></li>
+          <li><a class="nav-link" href="projects.html">Projects</a></li>
+          <li><a class="nav-link" href="insights.html">Insights</a></li>
+          <li><a class="nav-link" href="https://linkedin.com/in/lazodaniel">LinkedIn</a></li>
+          <li>
+            <a
+              class="nav-link btn btn-primary"
+              href="assets/lazo-daniel-resume.pdf"
+              >Resume <i class="fas fa-arrow-right"></i
+            ></a>
+          </li>
+        </ul>
+        <div class="hamburger">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+      </div>
+    </nav>
 
-<!-- Insights Preview -->
-<section id="insights-preview" class="container">
-  <div class="division"></div>
+    <header id="hero">
+      <!-- Hero section -->
+      <section class="header-container">
+        <img class="profile-image" src="assets/profile-image.png" alt="" />
+        <h1>Daniel Lazo</h1>
 
-  <div class="content-text">
-    <h2>Insights</h2>
-    <p>Selected thinking on Finance, AI, and Execution</p>
-  </div>
+        <div class="content-text">
+          <h2>Finance & Technology Transformation</h2>
 
-  <div id="featuredInsights" class="insight-grid"></div>
+          <p>
+            I design AI, Automation, and Analytics systems that modernize how Finance organizations operate, turning fragmented processes into scalable, data-driven ecosystems.
+          </p>
 
-  <div class="section-cta">
-    <a href="/insights.html" class="btn btn-primary">View All Insights</a>
-  </div>
-</section>
+          <br>
+          <a
+              href="#contact"
+              class="btn btn-secondary"
+              >Connect With Me</a>
+        </div>
+      </section>
+    </header>
+
+    <!-- Projects Preview -->
+    <section id="projects" class="project-container container">
+      <div class="division"></div>
+      <div class="content-text">
+        <h2>Projects</h2>
+        <p>Check out some of my personal and paid projects</p>
+      </div>
+      <article id="projectsContainer" class="project"></article>
+      <div class="section-cta">
+        <a href="projects.html" class="btn btn-primary">View All Projects</a>
+      </div>
+    </section>
+
+    <!-- Insights Preview -->
+    <section id="insights-preview" class="container">
+      <div class="division"></div>
+
+      <div class="content-text">
+        <h2>Insights</h2>
+        <p>Selected thinking on Finance, AI, and Execution</p>
+      </div>
+
+      <div id="featuredInsights" class="insight-grid"></div>
+
+      <div class="section-cta">
+        <a href="insights.html" class="btn btn-primary">View All Insights</a>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="container">
+      <div class="division"></div>
+      <div class="content-text">
+        <h2>Get In Touch</h2>
+        <p>Have a project in mind or just want to connect? Reach out directly.</p>
+      </div>
+      <div class="section-cta">
+        <a href="mailto:lazodaniel93@gmail.com" class="btn btn-primary">lazodaniel93@gmail.com</a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+      <div class="container">
+        <!-- Social links -->
+        <div class="social">
+          <a href="https://linkedin.com/in/lazodaniel" target="_blank"><img src="assets/linkedin-icon.svg" alt="Linkedin"/></a>
+        </div>
+
+        <!-- Attribution -->
+        <p>Copyright &copy; <span id="datee"></span> Daniel Lazo</p>
+      </div>
+    </footer>
+
+    <!-- Javascript -->
+    <script src="js/projects-data.js"></script>
+    <script src="js/insights-data.js"></script>
+    <script src="js/home-preview.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>

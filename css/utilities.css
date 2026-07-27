@@ -34,6 +34,8 @@ h2::selection {
 
 .btn-secondary {
   margin: 5px 0;
+  padding-left: 1.1rem;
+  padding-right: 1.1rem;
   background-color: var(--bg-secondary);
   color: var(--bg-primary);
 }

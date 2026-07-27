@@ -44,6 +44,7 @@ function renderProjects() {
 
   const sortCriteria = sortSelect.value;
 
+  // "featured" = the order projects are listed in projects-data.js (no sort)
   if (sortCriteria === "newest") {
     filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
   }
@@ -52,7 +53,7 @@ function renderProjects() {
     filtered.sort((a, b) => new Date(a.date) - new Date(b.date));
   }
 
-  if (sortCriteria === "category") {
+  if (sortCriteria === "pillar") {
     filtered.sort((a, b) => a.category.localeCompare(b.category));
   }
 
