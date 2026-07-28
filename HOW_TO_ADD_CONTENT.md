@@ -1,4 +1,4 @@
-# How to add a new project or insight article
+# How to add a new project or article
 
 This is a plain HTML/CSS/JS site — no build step, no server required.
 Every page is a complete, self-contained file: you can double-click any
@@ -12,9 +12,9 @@ homepage and listing pages.
 index.html              homepage
 about-me/about.html      About page
 projects.html            full projects listing
-insights.html            full insights listing
+articles.html            full articles listing
 projects/                one .html file per project (case studies)
-insights/                one .html file per article
+articles/                one .html file per article
 assets/
   project-assets/        thumbnail + diagram images for project pages
   favicon/                favicons
@@ -50,19 +50,19 @@ js/                       shared scripts + the two data files below
 
 That's it — the homepage and `projects.html` both read from this one array automatically.
 
-## Adding a new insight article
+## Adding a new article
 
-Same pattern, in the `insights/` folder:
+Same pattern, in the `articles/` folder:
 
-1. Copy an existing file, e.g. `insights/cfo-in-the-age-of-ai.html`, rename it — that becomes `daniellazo.com/insights/your-new-slug.html`.
-2. Update the `<title>`, description, `<h1>`, and the pillar/date/read-time line, then replace the placeholder paragraph with the real article body (plain `<p>`/`<h2>` tags — no boilerplate needed beyond what's already there).
-3. Everything in the nav/footer inside an `insights/` page is prefixed `../` (e.g. `../about-me/about.html`, `../css/style.css`) since the file lives one folder below the root — copying an existing insights page keeps this correct automatically.
-4. Add an entry to the `insights` array in `js/insights-data.js`:
+1. Copy an existing file, e.g. `articles/cfo-in-the-age-of-ai.html`, rename it — that becomes `daniellazo.com/articles/your-new-slug.html`.
+2. Update the `<title>`, description, `<h1>`, and the pillar/date/read-time line, then write the article body (plain `<p>`/`<h2>` tags — no boilerplate needed beyond what's already there).
+3. Everything in the nav/footer inside an `articles/` page is prefixed `../` (e.g. `../about-me/about.html`, `../css/style.css`) since the file lives one folder below the root — copying an existing article page keeps this correct automatically.
+4. Add an entry to the `articles` array in `js/articles-data.js`:
 
    ```js
    {
      title: "Your New Article Title",
-     file: "insights/your-new-slug.html",
+     file: "articles/your-new-slug.html",
      description: "One sentence for the card and search engines.",
      pillar: "Execution & Delivery",
      tags: ["AI", "Finance", "Leadership"],
@@ -71,21 +71,19 @@ Same pattern, in the `insights/` folder:
    }
    ```
 
-   `wordCount` just drives the "X min read" label shown on the card — an honest estimate is fine.
-
-Five placeholder articles already exist with real titles/tags but a "coming soon" body — open any `insights/*.html` file and replace that one paragraph with the real article whenever it's ready. No other changes needed.
+   `wordCount` just drives the "X min read" label shown on the card — after writing the article, a quick word count (select all, most editors show a count) keeps this honest.
 
 ## Rearranging the homepage
 
-The homepage shows the **first 6 entries, in the order they appear**, from `projects-data.js` and `insights-data.js` — not sorted by date. To change what shows on the homepage or in what order, just cut and paste an entry to a different position in the array in that file. Moving an entry to the top of the list makes it the first card shown.
+The homepage shows the **first 6 entries, in the order they appear**, from `projects-data.js` and `articles-data.js` — not sorted by date. To change what shows on the homepage or in what order, just cut and paste an entry to a different position in the array in that file. Moving an entry to the top of the list makes it the first card shown.
 
-The full listing pages (`projects.html`, `insights.html`) default to that same "Featured" order too, but visitors can switch to Newest / Oldest / By Pillar using the dropdown — that doesn't change the homepage or the underlying file, just what that visitor sees.
+The full listing pages (`projects.html`, `articles.html`) default to that same "Featured" order too, but visitors can switch to Newest / Oldest / By Pillar using the dropdown — that doesn't change the homepage or the underlying file, just what that visitor sees.
 
 ## What NOT to touch (unless you mean to)
 
 - **The `<nav>` and `<footer>` blocks** — these are intentionally copy-pasted into every page rather than shared from one file, since that's what lets any page be opened directly with no server. If you want to change the nav or footer (e.g. add a new link), you'll need to make the same edit in every `.html` file — search-and-replace across files is the easiest way to do this consistently.
 - **`js/script.js`** — runs the hamburger menu and fills in the footer year. No reason to touch this for routine content additions.
-- **`js/home-preview.js`** — renders the homepage's featured project/insight cards from the two data files. Only edit this if you're changing *how* cards render, not to add content (that's what the data files are for).
+- **`js/home-preview.js`** — renders the homepage's featured project/article cards from the two data files. Only edit this if you're changing *how* cards render, not to add content (that's what the data files are for).
 - **File names** become part of the public URL — pick the final name before it's live; renaming later breaks anyone who bookmarked or linked the old URL.
 
 ## Previewing locally before you push

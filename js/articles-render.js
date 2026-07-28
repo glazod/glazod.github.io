@@ -1,4 +1,4 @@
-const container = document.getElementById("insightsContainer");
+const container = document.getElementById("articlesContainer");
 const sortSelect = document.getElementById("sortSelect");
 const tagBar = document.getElementById("tagFilters");
 
@@ -7,7 +7,7 @@ let activeTag = "All";
 // Extract unique tags
 const allTags = [
     "All",
-    ...new Set(insights.flatMap(insight => insight.tags))
+    ...new Set(articles.flatMap(article => article.tags))
   ];
 
   // Render tag buttons
@@ -31,7 +31,7 @@ const allTags = [
       btn.classList.add("active");
 
       activeTag = tag;
-      renderInsights();
+      renderArticles();
     });
 
     tagBar.appendChild(btn);
@@ -42,19 +42,19 @@ function calculateReadTime(words) {
   return Math.ceil(words / wordsPerMinute);
 }
 
-function renderInsights() {
+function renderArticles() {
 
-  let filtered = [...insights];
+  let filtered = [...articles];
 
   if (activeTag !== "All") {
-    filtered = filtered.filter(insight =>
-      insight.tags.includes(activeTag)
+    filtered = filtered.filter(article =>
+      article.tags.includes(activeTag)
     );
   }
 
   const sortCriteria = sortSelect.value;
 
-  // "featured" = the order insights are listed in insights-data.js (no sort)
+  // "featured" = the order articles are listed in articles-data.js (no sort)
   if (sortCriteria === "newest") {
     filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
   }
@@ -69,17 +69,17 @@ function renderInsights() {
 
   container.innerHTML = "";
 
-  filtered.forEach(insight => {
+  filtered.forEach(article => {
     const card = document.createElement("div");
-    card.classList.add("insight-card");
+    card.classList.add("article-card");
 
     card.innerHTML = `
-      <a href="${insight.file}" class="insight-link"></a>
-      <div class="insight-content">
-        <h3>${insight.title}</h3>
-        <span class="insight-tag">${insight.pillar}</span>
-        <p>${insight.description}</p>
-        <small>${calculateReadTime(insight.wordCount)} min read</small>
+      <a href="${article.file}" class="article-link"></a>
+      <div class="article-content">
+        <h3>${article.title}</h3>
+        <span class="article-tag">${article.pillar}</span>
+        <p>${article.description}</p>
+        <small>${calculateReadTime(article.wordCount)} min read</small>
       </div>
     `;
 
@@ -87,6 +87,6 @@ function renderInsights() {
   });
 }
 
-renderInsights();
+renderArticles();
 
-sortSelect.addEventListener("change", renderInsights);
+sortSelect.addEventListener("change", renderArticles);

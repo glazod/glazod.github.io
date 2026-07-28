@@ -1,5 +1,5 @@
-// Renders the "featured" project and insight cards on the homepage.
-// Both just take the first 6 entries from projects-data.js / insights-data.js
+// Renders the "featured" project and article cards on the homepage.
+// Both just take the first 6 entries from projects-data.js / articles-data.js
 // in the order they're listed — reorder by moving entries in those files.
 
 function calculateReadTime(words) {
@@ -38,25 +38,25 @@ if (homeProjectsContainer) {
   });
 }
 
-const featuredInsightsContainer = document.getElementById("featuredInsights");
+const featuredArticlesContainer = document.getElementById("featuredArticles");
 
-if (featuredInsightsContainer) {
-  const featuredInsights = insights.slice(0, 6);
+if (featuredArticlesContainer) {
+  const featuredArticles = articles.slice(0, 6);
 
-  featuredInsights.forEach(insight => {
+  featuredArticles.forEach(article => {
     const card = document.createElement("div");
-    card.classList.add("insight-card");
+    card.classList.add("article-card");
 
     card.innerHTML = `
-      <a href="${insight.file}" class="insight-link"></a>
-      <div class="insight-content">
-        <h3>${insight.title}</h3>
-        <span class="insight-tag">${insight.pillar}</span>
-        <p>${insight.description}</p>
-        <small>${calculateReadTime(insight.wordCount)} min read</small>
+      <a href="${article.file}" class="article-link"></a>
+      <div class="article-content">
+        <h3>${article.title}</h3>
+        <span class="article-tag">${article.pillar}</span>
+        <p>${article.description}</p>
+        <small>${calculateReadTime(article.wordCount)} min read</small>
       </div>
     `;
 
-    featuredInsightsContainer.appendChild(card);
+    featuredArticlesContainer.appendChild(card);
   });
 }
