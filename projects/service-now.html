@@ -1,152 +1,430 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
+
   <title>ServiceNow Change Management &mdash; Daniel Lazo</title>
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Operational KPI monitoring and ticket analytics." />
+
+  <meta
+    name="description"
+    content="ServiceNow Change Management Analytics & Control Monitoring"
+  />
+
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/utilities.css" />
 </head>
 
+
 <body>
+
   <!-- Navbar -->
   <nav class="navbar">
+
     <div class="container">
+
       <!-- Logo -->
       <h1 id="logo">
-        <a href="../index.html"><img src="../assets/logo.png" alt="Your Logo"/></a>
+        <a href="../index.html">
+          <img src="../assets/logo.png" alt="Your Logo"/>
+        </a>
       </h1>
+
 
       <!-- Navbar links -->
       <ul class="nav-menu">
-        <li><a class="nav-link" href="../about-me/about.html">About</a></li>
-        <li><a class="nav-link" href="../projects.html">Projects</a></li>
-        <li><a class="nav-link" href="../articles.html">Articles</a></li>
-        <li><a class="nav-link" href="https://linkedin.com/in/lazodaniel">LinkedIn</a></li>
+
+        <li>
+          <a class="nav-link" href="../about-me/about.html">About</a>
+        </li>
+
+        <li>
+          <a class="nav-link" href="../projects.html">Projects</a>
+        </li>
+
+        <li>
+          <a class="nav-link" href="../articles.html">Articles</a>
+        </li>
+
+        <li>
+          <a
+            class="nav-link"
+            href="https://linkedin.com/in/lazodaniel"
+          >
+            LinkedIn
+          </a>
+        </li>
+
         <li>
           <a
             class="nav-link btn btn-primary"
             href="../assets/lazo-daniel-resume.pdf"
-            >Resume <i class="fas fa-arrow-right"></i
-          ></a>
+          >
+            Resume <i class="fas fa-arrow-right"></i>
+          </a>
         </li>
+
       </ul>
+
+
       <div class="hamburger">
         <span class="bar"></span>
         <span class="bar"></span>
         <span class="bar"></span>
       </div>
+
     </div>
+
   </nav>
 
+
   <div class="container article">
-  <h1>ServiceNow Change Management</h1>
-  <div class="meta">
-    <strong>Developed:</strong> 2022<br>
-    <strong>Last Updated:</strong> 2023<br>
-    <strong>Annual Time Saved:</strong> TBD<br>
-    <strong>Annual Cost Savings:</strong> TBD
+
+    <h1>ServiceNow Change Management</h1>
+
+
+    <div class="meta">
+
+      <strong>Developed:</strong> 2022<br>
+
+      <strong>Annual Cost Savings:</strong> N/A
+
+    </div>
+
+
+    <!-- Table of Contents -->
+    <section class="toc">
+
+      <h2>📑 Table of Contents</h2>
+
+      <ul>
+
+        <li>
+          <a href="#client-overview">1. Client Overview</a>
+        </li>
+
+        <li>
+          <a href="#problem-statement">2. Problem Statement</a>
+        </li>
+
+        <li>
+          <a href="#objectives-requirements">3. Objectives &amp; Requirements</a>
+        </li>
+
+        <li>
+          <a href="#solution-design">4. Solution Design</a>
+        </li>
+
+
+        <li>
+          <a href="#delivery-execution">5. Execution &amp; Delivery</a>
+        </li>
+
+      </ul>
+
+    </section>
+
+
+    <!-- Client Overview -->
+    <section id="client-overview">
+
+      <h2>Client Overview</h2>
+
+      <p>
+        The project supported two primary stakeholder groups: Digital Technology (DT) Internal Audit and IT administrators responsible for managing and monitoring enterprise change management processes.
+      </p>
+
+    </section>
+
+
+    <!-- Problem Statement -->
+    <section id="problem-statement">
+
+      <h2>Problem Statement</h2>
+
+      <p>
+        ServiceNow Change Management provides the underlying workflow for submitting, assessing, approving, implementing, and reviewing changes to IT system. Change requests include Standard, Normal, and Emergency changes, each requiring different levels of approval and oversight. Change requests for granting or removing system access to incoming or terminated employees, respectively, are a key focus of this process.
+      </p>
+
+      <p>
+        ServiceNow tracks every change request submitted, but digging into the details is like searching for a needle in a haystack. It is difficult to see which changes carry the most risk, whether approvals
+        are happening on time, or if emergency fixes are consistently handled according to policy.
+      </p>
+
+      <p>
+        For Internal Audit and the business, the challenge is visibility. Leaders know that changes are being logged and approved, but lack a clear picture of where delays occur, which teams struggle the most, or how failed changes impact operations.
+      </p>
+
+      <p>
+        Users rely on spreadsheet exports and manual analysis to piece information together, slowing their ability to identify risk and provide timely insights.
+      </p>
+
+      <p>
+        In short, both Audit and the business can access the data via the System UI, but lack a better visibility into change management requests of high risk.
+      </p>
+
+    </section>
+
+
+    <!-- Objectives & Requirements -->
+    <section id="objectives-requirements">
+
+      <h2>Objectives &amp; Requirements</h2>
+
+      <h3>Key Objectives</h3>
+
+      <p>
+        With the above in mind, the overarching objective is to develop a dynamic analytics solution built on ServiceNow data that transforms how change requests are monitored. Instead of relying on static reports and spreadsheet exports, users need a population-level view of change activity with the ability to filter, drill down, and access individual requests directly from the dashboard.
+      </p>
+
+      <p>
+        For Internal Audit, the solution needs to provide faster visibility into compliance, risk hotspots, and approval timeliness. For business and IT stakeholders, it needs to provide visibility into delays, bottlenecks, and operational performance trends.
+      </p>
+
+
+      <h3>Personas</h3>
+
+      <ul>
+
+        <li>
+          <strong>IT Internal Auditor:</strong> Requires population-level visibility into change activity, approvals, compliance exceptions, and control risks.
+        </li>
+
+        <li>
+          <strong>IT Administrator:</strong> Requires visibility into change performance, delays, approvals, and process exceptions.
+        </li>
+
+      </ul>
+
+
+      <h3>User Stories</h3>
+
+      <p>
+        <em>As an IT Auditor, I would like to get better visibility into change activity, approvals, compliance exceptions, and control risks to ultimately assess alignment to ITGC controls and eventually remove the need for Change Management audits.</em>
+      </p>
+
+      <p>
+        <em>As an IT Admin, I would like to get better visibility into change performance, delays, approvals, and process exceptions, with a focus on requests around onboarding and termination with the ultimate goal of avoiding the delay or disruption of business operations.</em>
+      </p>
+
+      <h3>Success Criteria</h3>
+
+      <p>
+        <em>For this project to be a success, it would be ideal to have a dashboard that follows a daily refresh cadence, displays key metrics and KPIs that saisfy the needs of Internal Audit and IT, allows for drill-down activity into transaction-level data, and permits for the user to locate the request in the system with a simple click of the item in the dashboard.</em>
+      </p>
+
+    </section>
+
+
+    <!-- Solution Overview -->
+    <section id="solution-overview">
+
+      <h2>Solution Overview</h2>
+
+      <p>
+        A ServiceNow Change Management analytics dashboard was developed to provide Internal Audit and business stakeholders with a clear, flexible view of how IT changes are requested, approved, implemented, and closed.
+      </p>
+
+      <p>
+        The solution provides population-level visibility into closed change requests and allows users to analyze timing, approvals, implementation activity, missing information, and potential control exceptions.
+      </p>
+
+      <p>
+        Users can move from enterprise-level analytics directly into individual ServiceNow records and supporting attachments, reducing the need to manually search for supporting information.
+      </p>
+
+    </section>
+
+
+    <!-- Solution Architecture -->
+    <section id="solution-architecture">
+
+      <h3>Solution Architecture</h3>
+
+      <p>
+        Data was pulled directly from ServiceNow using paginated API endpoints across several tables, including change, change_task, attachment, and sysapproval_approver.
+      </p>
+
+      <p>
+        The scope was narrowed to closed change requests. Incremental refresh was configured to retrieve the latest change requests and add them to the existing reporting population.
+      </p>
+
+
+      <h3>Analytics &amp; Monitoring</h3>
+      <p>
+        Several purpose-built analytics were developed to make the data practical for both operational monitoring and audit analysis:
+      </p>
+
+      <ul>
+
+        <li>
+          <strong>Change Management Population:</strong> Population-level reporting with metrics such as change request counts by planned start and end date.
+        </li>
+
+        <li>
+          <strong>Start and End Date Analysis:</strong> Calculates days to complete and highlights changes that started late.
+        </li>
+
+        <li>
+          <strong>Implementation Analysis:</strong> Flags cases where the end date occurred before the implementation date.
+        </li>
+
+        <li>
+          <strong>Missing Dates:</strong> Identifies change requests missing either a start or end date.
+        </li>
+
+        <li>
+          <strong>Same Owner as Approver:</strong> Identifies requests where the approver was also the change owner.
+        </li>
+
+        <li>
+          <strong>Few or No Approvals:</strong> Highlights requests with no approvals or only one approval, with additional focus on emergency approvals.
+        </li>
+
+      </ul>
+
+
+      <h3>Workflow Integration</h3>
+
+      <p>
+        Each request in the dashboard includes a hyperlink back to ServiceNow for direct access, while attachments can also be accessed directly from the analytics environment.
+      </p>
+
+      <p>
+        Notifications were built to flag requests where the end date extended beyond the current date. Several analytics were also tied directly to ITGC controls to support compliance and risk monitoring.
+      </p>
+
+
+    <!-- Delivery & Execution -->
+    <section id="delivery-execution">
+
+      <h2>Execution &amp; Delivery</h2>
+
+      <h3>Project Management</h3>
+
+      <p>
+        I was brought into the project by the Internal Audit IT team during planning week as the sole developer of this solution, following initial discussions with the ServiceNow IT team.
+      </p>
+
+      <p>
+        The project operated under a tight three-week delivery timeline, leaving limited time for development, testing, and validation.
+      </p>
+
+      <h3>Challenges &amp; Tradeoffs</h3>
+
+      <ul>
+
+        <li>
+          <strong>Compressed Timeline:</strong> The project had a three-week delivery window, leaving limited time for testing and validation.
+        </li>
+
+        <li>
+          <strong>Data Discovery:</strong> No data dictionary was provided, requiring ServiceNow fields to be identified, interpreted, and validated during development.
+        </li>
+
+        <li>
+          <strong>API Performance:</strong> The API connection into the
+          analytics environment worked but presented performance limitations
+          when handling larger queries.
+        </li>
+
+      </ul>
+
+    </section>
+
+
+    <!-- Outcomes -->
+    <section id="outcomes">
+
+      <h2>Outcomes</h2>
+
+      <p>
+        The dashboard changed how the aforementioned teams accessed and analyzed ServiceNow Change Management data. Internal Audit could identify risks more quickly and spend more time on assurance rather than extracting and cleaning data.
+      </p>
+
+      <p>
+        Business stakeholders gained a flexible view of delays, bottlenecks, and change management performance, allowing issues to be identified more quickly.
+      </p>
+
+      <ul>
+
+        <li>
+          Replaced manual spreadsheet-based analysis with population-level change monitoring.
+        </li>
+
+        <li>
+          Improved visibility into approval, timing, and compliance exceptions.
+        </li>
+
+        <li>
+          Enabled direct navigation from analytics to individual ServiceNon change requests and supporting attachments.
+        </li>
+
+        <li>
+          Strengthened monitoring of change management controls.
+        </li>
+
+        <li>
+          Improved transparency and speed of analysis for Internal Audit and IT stakeholders.
+        </li>
+
+      </ul>
+
+      <h3>What's Next</h3>
+
+      <p>
+        Future development could expand beyond Change Management to incorporate Incident and Problem Management data, creating a more complete view of
+        IT operations.
+      </p>
+
+      <p>
+        Additional capabilities could include trend analysis over time, predictive alerts, business-unit drill-downs, and broader integration between analytics and internal controls.
+      </p>
+
+      <p>
+        Over time, the solution could evolve into a centralized ITSM analytics capability connecting operational performance, risk, and control monitoring.
+      </p>
+
+    </section>
+
   </div>
 
-  <section class="toc">
-    <h2>📑 Table of Contents</h2>
-    <ul>
-      <li><a href="#executive-summary">1. Executive Summary</a></li>
-      <li><a href="#system-overview">2. System Overview</a></li>
-      <li><a href="#problem-statement">3. Problem Statement</a></li>
-      <li><a href="#expected-outcome">4. Expected Outcome</a></li>
-      <li><a href="#key-challenges">5. Key Challenges</a></li>
-      <li><a href="#solution-architecture">6. Solution Architecture</a></li>
-      <li><a href="#development">7. Development</a></li>
-      <li><a href="#impact">8. Impact</a></li>
-      <li><a href="#next-steps">9. Next Steps</a></li>
-    </ul>
-  </section>
-
-  <section id="executive-summary">
-    <h2>Executive Summary</h2>
-    <p>This project delivered a ServiceNow Change Management analytics dashboard that gives Internal Audit and business leaders a clear, flexible view of how IT changes are requested, approved, and closed.</p>
-  </section>
-
-  <section id="system-overview">
-    <h2>System Overview</h2>
-    <p>ServiceNow is a cloud-based IT Service Management (ITSM) platform founded in 2004 by Fred Luddy, originally focused on simplifying and automating IT workflows, and it has since grown into one of the world’s leading enterprise platforms for digital transformation. Today, more than 7,700 enterprise customers—including about 85% of the Fortune 500—use ServiceNow not only for IT services but also for HR, security, finance, and customer service workflows.</p>
-    <p>Within its ITSM suite, the Change Management module provides a structured, auditable process for submitting, assessing, approving, implementing, and reviewing changes to IT systems, helping organizations reduce risk, prevent outages, and comply with regulatory standards such as SOX and ISO.</p>
-    <p>Change requests are categorized into Standard (pre-approved and low-risk), Normal (requiring risk/impact assessments and approvals), and Emergency (for urgent fixes), all supported by the platform’s CMDB (Configuration Management Database), automated workflows, and built-in dashboards.</p>
-  </section>
-
-  <section id="problem-statement">
-    <h2>Problem Statement</h2>
-    <p>We are focused on two users here: DT internal auditors and IT admins.</p>
-    <p>For Internal Audit, ServiceNow tracks every change, but digging into the details is like searching for a needle in a haystack. It’s hard to see which changes carry the most risk, whether approvals are happening on time, or if emergency fixes are consistently handled by policy. Auditors end up exporting spreadsheets and piecing data together, which slows down their ability to provide insights.</p>
-    <p>For the business, the challenge is visibility. Leaders know changes are being logged and approved, but they lack a clear picture of where delays happen, which teams struggle the most, or how failed changes impact operations. Without that lens, it’s tough to tell if change management is helping the business move faster—or quietly holding it back.</p>
-    <p>In short, both Audit and the business have the data, but not the flexible, timely view they need to turn it into action.</p>
-  </section>
-
-  <section id="expected-outcome">
-    <h2>Expected Outcome</h2>
-    <p>A solution that delivers a dynamic dashboard built on ServiceNow data that transforms how change requests are monitored. Instead of static reports, users gain a population-level view of all changes with the ability to filter, drill down, and even access individual requests directly from the dashboard.</p>
-    <p>For Internal Audit, this means faster insights into compliance, risk hotspots, and approval timeliness—freeing them from manual exports and allowing them to focus on assurance. For the business, it creates real-time visibility into delays, bottlenecks, and performance trends, enabling leaders to make quicker, better-informed decisions.</p>
-  </section>
-
-  <section id="key-challenges">
-    <h2>Key Challenges</h2>
-    <p>I was pulled into this project by the Internal Audit DT team during planning week and right after they had held a few meetings with the SNOW IT team. The main challenges are listed below:</p>
-    <ul>
-        <li>Tight three-week timeline, not leaving much room for testing and validation</li>
-        <li>No data dictionary was provided, so every field in ServiceNow had to be figured out and validated</li>
-        <li>API connection into Power BI worked but wasn’t the fastest, especially when handling bigger queries</li>
-    </ul>
-  </section>
-
-  <section id="solution-architecture">
-    <h2>Solution Architecture</h2>
-    <p><em>Diagram coming soon.</em></p>
-  </section>
-
-  <section id="development">
-    <h2>Development</h2>
-    <p>Data was pulled directly from ServiceNow using API endpoints across several tables: change, change_task, attachment, and sysapproval_approver. The scope was narrowed to closed change requests only, where incremental refresh was set up to grab the latest change requests added to a population saved in an extracted .csv file.</p>
-    <p>Each request in the dashboard includes a hyperlink back to ServiceNow for quick access, while attachments are also just a click away for instant download. To make things more actionable, notifications were built in to flag requests where the end date slipped past today’s date. A number of these analytics were also tied directly to internal controls, helping teams keep a closer eye on compliance and risk.</p>
-    <p>Several purpose-built analytics were developed to make the data both practical and insightful:</p>
-    <ul>
-        <li>SNOW CM report – a population-level view with visuals like change request counts by planned start and end date.</li>
-        <li>Start and End Date analysis – calculates days to complete and highlights changes that started late.</li>
-        <li>Implementation analysis – flags cases where the end date came before the implementation date.</li>
-        <li>Missing dates – lists change requests missing either a start or end date.</li>
-        <li>Same owner as approver – identifies requests where the approver was also the change owner.</li>
-        <li>Few or no approvals – highlights requests with no approvals or only one approval, with extra focus on emergency approvals.</li>
-    </ul>
-    <p>Together, these analytics give both Internal Audit and the business a much clearer, more flexible view of how changes are managed—and where things might be slipping through the cracks.</p>
-  </section>
-
-  <section id="impact">
-    <h2>Impact</h2>
-    <p>The dashboard has already started to change the way teams look at ServiceNow data. Internal Audit can now spot risks faster and focus more on assurance instead of pulling and cleaning data. Business leaders finally have a flexible view of where delays and bottlenecks are happening, and they can act on issues before they snowball.</p>
-    <p>What used to take hours of digging through exports is now just a few clicks away. The result is more transparency, quicker decision-making, and stronger monitoring of the controls that matter most.</p>
-  </section>
-
-  <section id="next-steps">
-    <h2>Next Steps</h2>
-    <p>While the dashboard already adds a lot of value, there’s room to take it further. Future builds could expand beyond Change Management to include Incident and Problem Management data, giving a more complete picture of IT operations. Additional features like trend analysis over time, predictive alerts, or drill-downs by business unit could also help leaders get ahead of issues before they surface.</p>
-    <p>On the Audit side, tying more analytics directly to internal controls would make monitoring even stronger, helping to spot compliance gaps early. Over time, the dashboard could evolve into a central hub for ITSM analytics, bridging the gap between day-to-day operations and strategic decision-making.</p>
-  </section>
-  </div>
 
   <!-- Footer -->
   <footer id="footer">
+
     <div class="container">
+
       <!-- Social links -->
       <div class="social">
-        <a href="https://linkedin.com/in/lazodaniel" target="_blank"><img src="../assets/linkedin-icon.svg" alt="Linkedin"/></a>
+
+        <a
+          href="https://linkedin.com/in/lazodaniel"
+          target="_blank"
+        >
+          <img
+            src="../assets/linkedin-icon.svg"
+            alt="LinkedIn"
+          />
+        </a>
+
       </div>
 
+
       <!-- Attribution -->
-      <p>Copyright &copy; <span id="datee"></span> Daniel Lazo</p>
+      <p>
+        Copyright &copy; <span id="datee"></span> Daniel Lazo
+      </p>
+
     </div>
+
   </footer>
 
+
   <script src="../js/script.js"></script>
+
 </body>
+
 </html>

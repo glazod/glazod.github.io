@@ -1,171 +1,262 @@
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <title>Internal Audit Walkthrough Wizard &mdash; Daniel Lazo</title>
+
+  <title>Internal Audit Walkthrough Agent &mdash; Daniel Lazo</title>
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Internal Audit AI Policy & Walkthrough Assistant" />
+
+  <meta
+    name="description"
+    content="Internal Audit AI Policy & Walkthrough Assistant"
+  />
+
   <link rel="stylesheet" href="../css/style.css" />
+
   <link rel="stylesheet" href="../css/utilities.css" />
 </head>
 
 <body>
+
   <!-- Navbar -->
   <nav class="navbar">
     <div class="container">
+
       <!-- Logo -->
       <h1 id="logo">
-        <a href="../index.html"><img src="../assets/logo.png" alt="Your Logo"/></a>
+        <a href="../index.html">
+          <img src="../assets/logo.png" alt="Your Logo"/>
+        </a>
       </h1>
 
       <!-- Navbar links -->
       <ul class="nav-menu">
-        <li><a class="nav-link" href="../about-me/about.html">About</a></li>
-        <li><a class="nav-link" href="../projects.html">Projects</a></li>
-        <li><a class="nav-link" href="../articles.html">Articles</a></li>
-        <li><a class="nav-link" href="https://linkedin.com/in/lazodaniel">LinkedIn</a></li>
+
+        <li>
+          <a class="nav-link" href="../about-me/about.html">About</a>
+        </li>
+
+        <li>
+          <a class="nav-link" href="../projects.html">Projects</a>
+        </li>
+
+        <li>
+          <a class="nav-link" href="../articles.html">Articles</a>
+        </li>
+
+        <li>
+          <a
+            class="nav-link"
+            href="https://linkedin.com/in/lazodaniel"
+          >LinkedIn</a>
+        </li>
+
         <li>
           <a
             class="nav-link btn btn-primary"
             href="../assets/lazo-daniel-resume.pdf"
-            >Resume <i class="fas fa-arrow-right"></i
-          ></a>
+          >
+            Resume <i class="fas fa-arrow-right"></i>
+          </a>
         </li>
+
       </ul>
+
       <div class="hamburger">
         <span class="bar"></span>
         <span class="bar"></span>
         <span class="bar"></span>
       </div>
+
     </div>
   </nav>
 
+
   <div class="container article">
-  <h1>Internal Audit Walkthrough Wizard</h1>
-  <div class="meta">
-    <strong>Developed:</strong> 2025<br>
-    <strong>Last Updated:</strong> 2025<br>
-    <strong>Annual Time Saved:</strong> TBD<br>
-    <strong>Annual Cost Savings:</strong> TBD
+
+    <h1>Internal Audit Walkthrough Agent</h1>
+
+    <div class="meta">
+      <strong>Developed:</strong> 2025<br>
+      <strong>Annual Cost Savings:</strong> $60,000
+    </div>
+
+
+    <!-- Table of Contents -->
+    <section class="toc">
+
+      <h2>📑 Table of Contents</h2>
+
+      <ul>
+        <li><a href="#client-overview">1. Client Overview</a></li>
+        <li><a href="#problem-statement">2. Problem Statement</a></li>
+        <li><a href="#objectives-requirements">3. Objectives &amp; Requirements</a></li>
+        <li><a href="#solution-design">4. Solution Design</a></li>
+        <li><a href="#delivery-execution">5. Execution &amp; Delivery</a></li>
+      </ul>
+
+    </section>
+
+
+    <!-- Client Overview -->
+    <section id="client-overview">
+
+      <h2>Client Overview</h2>
+
+      <p>The client is the Internal Audit department of a Fortune 500 organization.</p>
+
+    </section>
+
+
+    <!-- Problem Statement -->
+    <section id="problem-statement">
+
+      <h2>Problem Statement</h2>
+
+      <p>
+        The company has a complex structure of several hundred legal entities, which aggregate to $20B in annual revenue. Internal Audit has the task to audit these legal entities on a 5 year cycle, where each month, several audits are carried out by region, each process tested corresponding to applicable SOX Controls across areas such as Revenue Recognition, Inventory, Accounts Reconciliation, Segregation of Duties, and much more.
+      </p>
+
+      <p>
+        Therfore, for every process audited, staff auditors must manually identify applicable SOX controls, reference relevant internal and external policies, and draft structured questions in preparation for their walkthroughs with the auditee.
+      </p>
+
+    </section>
+
+    <!-- Objectives & Requirements -->
+    <section id="objectives-requirements">
+
+      <h2>Objectives &amp; Requirements</h2>
+
+      <h3>Key Objectives</h3>
+
+      <p>
+        With the objective to significantly reduce prep time for an audit, the stakeholder has asked for the creation of an AI-enabled process walkthrough assistant capable of delivering relevant controls, associated risks, policy references, and structured walkthrough questions within seconds, enabling auditors to focus on analysis rather
+        than administrative preparation.
+      </p>
+
+      <p>
+        Ideally, users will be able to interact with an agent that can provide a prepared document with applicable SOX Controls for the process inquired, applicable internal and external policies, and a set of questions to ask the auditee during the initial walkthrough call.
+      </p>
+
+      <h3>Personas</h3>
+      <p>
+        We have two user personas for this solution: the Digital Audit staff auditor and the Finance & Operations staff auditor.
+      </p>
+
+      <h3>User Stories</h3>
+
+      <p>
+        <li>As a <b>Finance & Operations staff auditor,</b> I would like to be able to ask an AI agent questions about an upcoming process in-scope, and receive in return a prepared document with the applicable Finance policies, appplicable Finance SOX controls and test steps, and a set of questions for the initial walkthrough call.</li>
+      </p>
+
+      <p>
+        <li>As a <b>Digital Technology staff auditor,</b> I would like to be able to ask an AI agent questions about an upcoming process in-scope, and receive in return a prepared document with the applicable Digital policies, appplicable Digital SOX controls and test steps, and a set of questions for the initial walkthrough call.</li>
+      </p>
+
+    </section>
+
+    <!-- Solution Architecture -->
+    <section id="solution-design">
+
+      <h2>Solution Design</h2>
+
+      <p>The recommended solution is a Copilot Studio AI agent embedded in a Teams channel, which provides the users with the option to select the process in scope, and subsequently provides a list of applicable controls, policies, and questions.</p>
+
+      <p>
+        Data is sourced from an internal website that contains the SOX Controls matrix that is maintained by the company's WHQ Controllership team.
+      </p>
+
+    </section>
+
+
+    <!-- Delivery & Execution -->
+    <section id="delivery-execution">
+
+      <h2>Execution &amp; Delivery</h2>
+      <h3>Development Approach</h3>
+
+      <p>
+        The solution was designed, developed, tested, and deployed over a six-week period by two (2) developers dedicating 75% of their time. User testing focused on consistency, clarity of control mapping, and relevance of generated walkthrough prompts.
+      </p>
+
+    </section>
+
+
+    <!-- Outcomes -->
+    <section id="outcomes">
+
+      <h3>Outcomes</h3>
+
+      <p>
+        The final deployment enabled auditors to interact directly with the assistant through Microsoft Teams without requiring additional training or system access.
+      </p>
+
+      <ul>
+
+        <li>
+          Reduced walkthrough preparation time by approximately 30 minutes per audit process.
+        </li>
+
+        <li>
+          Standardized control identification across regions and audit teams.
+        </li>
+
+        <li>
+          Improved consistency in walkthrough documentation and questioning structure.
+        </li>
+
+        <li>
+          Freed auditor capacity to focus on risk analysis and value-added insights.
+        </li>
+
+        <li>
+          Established a foundation for scalable AI adoption within Internal Audit.
+        </li>
+
+      </ul>
+
+    </section>
+
   </div>
 
-  <section class="toc">
-    <h2>📑 Table of Contents</h2>
-    <ul>
-      <li><a href="#executive-summary">1. Executive Summary</a></li>
-      <li><a href="#system-overview">2. System Overview</a></li>
-      <li><a href="#problem-statement">3. Problem Statement</a></li>
-      <li><a href="#expected-outcome">4. Expected Outcome</a></li>
-      <li><a href="#key-challenges">5. Key Challenges</a></li>
-      <li><a href="#solution-architecture">6. Solution Architecture</a></li>
-      <li><a href="#development">7. Development</a></li>
-      <li><a href="#impact">8. Impact</a></li>
-      <li><a href="#next-steps">9. Next Steps</a></li>
-    </ul>
-  </section>
-
-  <section id="executive-summary">
-    <h2>Executive Summary</h2>
-    <p>
-      The Internal Audit Walkthrough Wizard is an AI-powered assistant deployed within Microsoft Teams to support Finance and Operations auditors during control walkthrough preparation. The solution leverages enterprise policy documentation and SOX control data to generate structured, contextual guidance in seconds — reducing administrative burden and improving audit consistency.
-    </p>
-  </section>
-
-  <section id="system-overview">
-    <h2>System Overview</h2>
-    <p>
-      The agent integrates with a centralized SharePoint policy repository and utilizes automated flows to retrieve the latest SOX control inventory from a structured online dataset. Based on user-selected audit areas, the solution surfaces applicable controls and generates walkthrough questions aligned to associated risks and policies.
-    </p>
-    <p>
-      The architecture intentionally separates deterministic control retrieval from generative AI question development to maintain reliability and governance.
-    </p>
-  </section>
-
-  <section id="problem-statement">
-    <h2>Problem Statement</h2>
-    <p>
-      Staff auditors are routinely assigned new entities and multiple in-scope areas each month. For every walkthrough, they must manually identify applicable controls, reference relevant policies, and draft structured questions — a repetitive and time-consuming administrative process.
-    </p>
-    <p>
-      For the auditor, this meant lost preparation time.
-      For audit leadership, it meant inconsistent walkthrough quality across regions.
-      For the organization, it created variability in control execution and documentation rigor.
-    </p>
-    <p>
-      A scalable, governed AI solution was needed to standardize walkthrough preparation while preserving audit quality and control accuracy.
-    </p>
-  </section>
-
-  <section id="expected-outcome">
-    <h2>Expected Outcome</h2>
-    <p>
-      Deploy an AI-enabled assistant capable of delivering relevant controls, associated risks, policy references, and structured walkthrough questions within seconds — enabling auditors to focus on analysis rather than administrative preparation.
-    </p>
-  </section>
-
-  <section id="key-challenges">
-    <h2>Key Challenges</h2>
-    <ul>
-      <li>Ensuring AI-generated output remained accurate and consistent within a controls-driven environment.</li>
-      <li>Maintaining governance and traceability over which controls were surfaced.</li>
-      <li>Balancing automation with audit reliability and regulatory expectations.</li>
-    </ul>
-
-    <p>
-      To address model trust concerns, a structured user selection framework was implemented. Controls are retrieved deterministically through automated workflows, while generative AI is used solely for contextual question development — ensuring consistency and minimizing hallucination risk.
-    </p>
-  </section>
-
-  <section id="solution-architecture">
-    <h2>Solution Architecture</h2>
-    <p>
-      The solution integrates Microsoft Teams, SharePoint document repositories, automated data flows, and Copilot Studio AI capabilities into a governed orchestration layer. Deterministic control mapping is executed via workflow automation, while AI augmentation generates contextualized walkthrough prompts.
-    </p>
-    <p><em>Diagram coming soon.</em></p>
-  </section>
-
-  <section id="development">
-    <h2>Development Approach</h2>
-    <p>
-      The solution was designed, developed, tested, and deployed over a six-week period. User testing focused on consistency, clarity of control mapping, and relevance of generated walkthrough prompts.
-    </p>
-    <p>
-      The final deployment enabled auditors to interact directly with the assistant through Microsoft Teams without requiring additional training or system access.
-    </p>
-  </section>
-
-  <section id="impact">
-    <h2>Business Impact</h2>
-    <ul>
-      <li>Reduced walkthrough preparation time by approximately 30 minutes per audit area.</li>
-      <li>Standardized control identification across regions and audit teams.</li>
-      <li>Improved consistency in walkthrough documentation and questioning structure.</li>
-      <li>Freed auditor capacity to focus on risk analysis and value-added insights.</li>
-      <li>Established a foundation for scalable AI adoption within Internal Audit.</li>
-    </ul>
-  </section>
-
-  <section id="next-steps">
-    <h2>Next Steps</h2>
-    <p>
-      As agentic capabilities mature, the Walkthrough Wizard is positioned for migration to a more advanced Copilot web-based framework with expanded prompt orchestration, enhanced retrieval mechanisms, and deeper integration into audit workflows.
-    </p>
-  </section>
-  </div>
 
   <!-- Footer -->
   <footer id="footer">
+
     <div class="container">
+
       <!-- Social links -->
       <div class="social">
-        <a href="https://linkedin.com/in/lazodaniel" target="_blank"><img src="../assets/linkedin-icon.svg" alt="Linkedin"/></a>
+
+        <a
+          href="https://linkedin.com/in/lazodaniel"
+          target="_blank"
+        >
+          <img
+            src="../assets/linkedin-icon.svg"
+            alt="LinkedIn"
+          />
+        </a>
+
       </div>
 
+
       <!-- Attribution -->
-      <p>Copyright &copy; <span id="datee"></span> Daniel Lazo</p>
+      <p>
+        Copyright &copy; <span id="datee"></span> Daniel Lazo
+      </p>
+
     </div>
+
   </footer>
 
+
   <script src="../js/script.js"></script>
+
 </body>
+
 </html>

@@ -1,11 +1,3 @@
-# How to add a new project or article
-
-This is a plain HTML/CSS/JS site — no build step, no server required.
-Every page is a complete, self-contained file: you can double-click any
-`.html` file and it opens correctly in a browser, nav/footer and all.
-The only "shared" pieces are two small data files that drive the
-homepage and listing pages.
-
 ## Folder structure
 
 ```
@@ -50,6 +42,42 @@ js/                       shared scripts + the two data files below
 
 That's it — the homepage and `projects.html` both read from this one array automatically.
 
+1. CLIENT OVERVIEW
+
+2. PROBLEM STATEMENT
+   ├── Current State
+   └── Business Impact
+
+3. OBJECTIVES & REQUIREMENTS
+   ├── Business Objectives
+   ├── Personas
+   ├── User Stories
+   └── Success Criteria
+
+4. SOLUTION OVERVIEW
+   ├── What We Built
+   └── Core Capabilities
+
+5. SOLUTION ARCHITECTURE
+   ├── Architecture Diagram
+   ├── Technology Stack
+   ├── Data & Integrations
+   ├── AI / Automation
+   └── Security & Governance
+
+6. DELIVERY & EXECUTION
+   ├── My Role
+   ├── Team & Resourcing
+   ├── Timeline & Sprints
+   ├── Development & Testing
+   ├── Cost
+   └── Challenges & Tradeoffs
+
+7. OUTCOMES
+   ├── Business Results
+   ├── Adoption / Scale
+   └── What's Next
+
 ## Adding a new article
 
 Same pattern, in the `articles/` folder:
@@ -79,13 +107,10 @@ The homepage shows the **first 6 entries, in the order they appear**, from `proj
 
 The full listing pages (`projects.html`, `articles.html`) default to that same "Featured" order too, but visitors can switch to Newest / Oldest / By Pillar using the dropdown — that doesn't change the homepage or the underlying file, just what that visitor sees.
 
-## What NOT to touch (unless you mean to)
+## What NOT to touch
 
 - **The `<nav>` and `<footer>` blocks** — these are intentionally copy-pasted into every page rather than shared from one file, since that's what lets any page be opened directly with no server. If you want to change the nav or footer (e.g. add a new link), you'll need to make the same edit in every `.html` file — search-and-replace across files is the easiest way to do this consistently.
 - **`js/script.js`** — runs the hamburger menu and fills in the footer year. No reason to touch this for routine content additions.
 - **`js/home-preview.js`** — renders the homepage's featured project/article cards from the two data files. Only edit this if you're changing *how* cards render, not to add content (that's what the data files are for).
 - **File names** become part of the public URL — pick the final name before it's live; renaming later breaks anyone who bookmarked or linked the old URL.
 
-## Previewing locally before you push
-
-Just double-click any `.html` file, or open it in VS Code and use its built-in preview / drag it into a browser tab. Every page is fully self-contained (relative links to its own CSS/JS/images), so there's no server to start and nothing that behaves differently once it's live — what you see locally is exactly what GitHub Pages will serve.

@@ -4,6 +4,15 @@
 // then add an entry here pointing at it. See HOW_TO_ADD_CONTENT.md.
 const articles = [
   {
+    title: "The best solution in the World Won't Save You From a Bad Change Management Plan",
+    file: "articles/change-management.html",
+    description: "Delivering solutions is more than set and done. Adoption plays a big role in your success.",
+    pillar: "Change Management",
+    tags: ["People Skills"],
+    date: "2026-06-20",
+    wordCount: 1652
+  },
+  {
     title: "The CFO in the Age of AI",
     file: "articles/cfo-in-the-age-of-ai.html",
     description: "How artificial intelligence is reshaping financial leadership and decision-making.",

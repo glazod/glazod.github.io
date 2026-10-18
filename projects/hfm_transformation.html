@@ -1,145 +1,452 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
+
   <title>Finance Reporting Transformation &mdash; Daniel Lazo</title>
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Financial Consolidation & Reporting Redesign" />
+
+  <meta
+    name="description"
+    content="Financial Consolidation & Reporting Redesign"
+  />
+
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/utilities.css" />
 </head>
 
+
 <body>
+
   <!-- Navbar -->
   <nav class="navbar">
+
     <div class="container">
+
       <!-- Logo -->
       <h1 id="logo">
-        <a href="../index.html"><img src="../assets/logo.png" alt="Your Logo"/></a>
+        <a href="../index.html">
+          <img src="../assets/logo.png" alt="Your Logo"/>
+        </a>
       </h1>
+
 
       <!-- Navbar links -->
       <ul class="nav-menu">
-        <li><a class="nav-link" href="../about-me/about.html">About</a></li>
-        <li><a class="nav-link" href="../projects.html">Projects</a></li>
-        <li><a class="nav-link" href="../articles.html">Articles</a></li>
-        <li><a class="nav-link" href="https://linkedin.com/in/lazodaniel">LinkedIn</a></li>
+
+        <li>
+          <a class="nav-link" href="../about-me/about.html">About</a>
+        </li>
+
+        <li>
+          <a class="nav-link" href="../projects.html">Projects</a>
+        </li>
+
+        <li>
+          <a class="nav-link" href="../articles.html">Articles</a>
+        </li>
+
+        <li>
+          <a
+            class="nav-link"
+            href="https://linkedin.com/in/lazodaniel"
+          >
+            LinkedIn
+          </a>
+        </li>
+
         <li>
           <a
             class="nav-link btn btn-primary"
             href="../assets/lazo-daniel-resume.pdf"
-            >Resume <i class="fas fa-arrow-right"></i
-          ></a>
+          >
+            Resume <i class="fas fa-arrow-right"></i>
+          </a>
         </li>
+
       </ul>
+
+
       <div class="hamburger">
         <span class="bar"></span>
         <span class="bar"></span>
         <span class="bar"></span>
       </div>
+
     </div>
+
   </nav>
 
+
   <div class="container article">
-  <h1>Finance Reporting Transformation</h1>
-  <div class="meta">
-    <strong>Developed:</strong> 2023<br>
-    <strong>Last Updated:</strong> 2025<br>
-    <strong>Annual Time Saved:</strong> ~56,000 hrs<br>
-    <strong>Annual Cost Savings:</strong> $3M - $6M
+
+    <h1>Risk-Based Audit Scope</h1>
+
+
+    <div class="meta">
+
+      <strong>Developed:</strong> 2023<br>
+
+      <strong>Annual Cost Savings:</strong> N/A
+
+    </div>
+
+
+    <!-- Table of Contents -->
+    <section class="toc">
+
+      <h2>📑 Table of Contents</h2>
+
+      <ul>
+
+        <li>
+          <a href="#client-overview">1. Client Overview</a>
+        </li>
+
+        <li>
+          <a href="#problem-statement">2. Problem Statement</a>
+        </li>
+
+        <li>
+          <a href="#objectives-requirements">3. Objectives &amp; Requirements</a>
+        </li>
+
+        <li>
+          <a href="#solution-design">4. Solution Design</a>
+        </li>
+
+        <li>
+          <a href="#delivery-execution">5. Execution &amp; Delivery</a>
+        </li>
+
+      </ul>
+
+    </section>
+
+
+    <!-- Client Overview -->
+    <section id="client-overview">
+
+      <h2>Client Overview</h2>
+
+      <p>
+        The Client is a global Finance organization with more than 2,000 users relying on Oracle Hyperion Financial Management (HFM) for financial consolidation and reporting.
+      </p>
+
+      <p>
+        FP&amp;A managers and analysts across the organization rely on financial data from HFM to support monthly close, management reporting, and enterprise performance analysis.
+      </p>
+
+    </section>
+
+
+    <!-- Problem Statement -->
+    <section id="problem-statement">
+
+      <h2>Problem Statement</h2>
+
+      <p>
+        Every month, especially during close, FP&amp;A managers and analysts manually extract, validate, and reconcile data to meet tight executive reporting deadlines.
+      </p>
+
+      <p>
+        For the FP&amp;A manager, it means late nights during close.
+        For the analyst, it means repetitive data pulls and version confusion.
+        For senior management, it means delayed or inconsistent reporting.
+        For the CFO, it means limited confidence in real-time performance
+        visibility.
+      </p>
+
+      <p>
+        The result: valuable time spent gathering and validating data instead
+        of analyzing it, increased risk of inconsistencies across regions, and
+        limited visibility into real-time performance across the enterprise.
+      </p>
+
+
+      <h3>Current-State Reporting</h3>
+
+      <p>
+        Hyperion Financial Management is a product by Oracle that is used to report on actuals. The system is accessed by users mostly via Excel,
+        where an add-on called SmartView allows for retrieval of data from the
+        system.
+      </p>
+
+      <p>
+        The hierarchy structure for more than 2,000 legal entities is complex.
+        To retrieve data, the user must provide values for eleven parameters.
+        Data is then retrieved via a formula that points to the parameters.
+      </p>
+
+
+      <h3>Example SmartView Retrieval</h3>
+
+      <p>
+        <em>
+          Dashboard reporting cannot directly tap into an Excel SmartView
+          retrieve, requiring an alternative approach to access and model the
+          underlying financial data.
+        </em>
+      </p>
+
+      <pre><code>=ROUND(HsGetValue(
+INPUT!$B$17,
+"Entity#"&amp;$A$5&amp;
+";Scenario#"&amp;AA$5&amp;
+";Period#"&amp;AA$11&amp;
+";Year#"&amp;AA$10&amp;
+";View#"&amp;AA$6&amp;
+";Account#"&amp;$A13&amp;
+";Custom1#"&amp;$C13&amp;
+";Custom2#"&amp;$D13&amp;
+";Custom3#"&amp;$E13&amp;
+";Custom4#"&amp;$F13&amp;
+";ICP#"&amp;$B13&amp;
+";Value#"&amp;$A$4&amp;";"
+)/$C$1,0)/1000</code></pre>
+
+    </section>
+
+
+    <!-- Objectives & Requirements -->
+    <section id="objectives-requirements">
+
+      <h2>Objectives &amp; Requirements</h2>
+
+
+      <h3>Key Objectives</h3>
+
+      <p>
+        Develop a globally accepted reporting solution that standardizes
+        financial reporting and enables governed self-service analytics.
+      </p>
+
+
+      <h3>Personas</h3>
+
+      <p>
+        <em>Personas to be added.</em>
+      </p>
+
+
+      <h3>User Stories</h3>
+
+      <p>
+        <em>User stories to be added.</em>
+      </p>
+
+
+      <h3>Success Criteria</h3>
+
+      <p>
+        <em>Success criteria and project requirements to be added.</em>
+      </p>
+
+    </section>
+
+
+    <!-- Solution Overview -->
+    <section id="solution-design">
+
+      <h2>Solution Design</h2>
+
+      <p>
+        A centralized financial reporting solution was developed to transform
+        HFM data into a standardized analytics environment, reducing reliance
+        on repetitive SmartView extracts and enabling governed self-service
+        reporting.
+      </p>
+
+      <p>
+        The solution provides Finance users with a standardized approach to
+        financial reporting while preserving the complex entity and account
+        hierarchies required for enterprise consolidation and performance
+        analysis.
+      </p>
+
+      <h3>Solution Architecture</h3>
+
+      <img
+        src="../assets/project-assets/HFM_flowchart.png"
+        alt="HFM Solution Architecture Flowchart"
+        width="1000"
+        height="1000"
+      >
+
+
+      <h3>Hierarchy Modeling</h3>
+
+      <p>
+        Hierarchy for entities and accounts was flattened via two dataflows,
+        then connected to a bulk extract of the system that pulls in
+        [Eliminations].
+      </p>
+
+      <p>
+        A complex but robust logic was applied to take into account
+        Eliminations at the parent level and aggregate up in the hierarchy,
+        ensuring that numbers are not double counted.
+      </p>
+
+
+      <h3>Security &amp; Governance</h3>
+
+      <p>
+        <em>Security, access, and governance architecture to be added.</em>
+      </p>
+
+    </section>
+
+
+    <!-- Delivery & Execution -->
+    <section id="delivery-execution">
+
+      <h2>Delivery &amp; Execution</h2>
+
+
+      <h3>My Role</h3>
+
+      <p>
+        <em>Project role and responsibilities to be added.</em>
+      </p>
+
+
+      <h3>Team &amp; Resourcing</h3>
+
+      <p>
+        <em>Team composition and resourcing to be added.</em>
+      </p>
+
+
+      <h3>Timeline &amp; Sprints</h3>
+
+      <p>
+        <em>Development timeline, sprint structure, and key milestones to be added.</em>
+      </p>
+
+
+      <h3>Development &amp; Testing</h3>
+
+      <p>
+        <em>Development, testing, reconciliation, UAT, and deployment approach to be added.</em>
+      </p>
+
+
+      <h3>Cost</h3>
+
+      <p>
+        <em>Project development cost to be added.</em>
+      </p>
+
+
+      <h3>Challenges &amp; Tradeoffs</h3>
+
+      <p>
+        A primary technical challenge was translating the complex HFM
+        dimensional model and hierarchical consolidation logic into a
+        reporting architecture capable of supporting enterprise analytics.
+      </p>
+
+      <ul>
+
+        <li>
+          Dashboard reporting could not directly connect to Excel SmartView
+          retrieves.
+        </li>
+
+        <li>
+          The entity hierarchy included more than 2,000 legal entities.
+        </li>
+
+        <li>
+          Traditional SmartView retrieval required eleven parameters to
+          identify financial data.
+        </li>
+
+        <li>
+          Entity and account hierarchies needed to be flattened for analytics
+          while preserving financial consolidation logic.
+        </li>
+
+        <li>
+          Parent-level eliminations needed to be incorporated without
+          double-counting financial results.
+        </li>
+
+      </ul>
+
+    </section>
+
+
+      <h3>Outcomes</h3>
+
+      <ul>
+
+        <li>
+          Standardized financial reporting at the WHQ FP&amp;A level.
+        </li>
+
+        <li>
+          Reduced manual data preparation during close cycles.
+        </li>
+
+        <li>
+          Enabled governed self-service analytics for global FP&amp;A users.
+        </li>
+
+        <li>
+          Shifted reporting focus from data retrieval to performance analysis.
+        </li>
+
+      </ul>
+
+
+      <h3>What's Next</h3>
+
+      <p>
+        <em>Future enhancements and next phases to be added.</em>
+      </p>
+
+    </section>
+
   </div>
 
-  <section class="toc">
-    <h2>📑 Table of Contents</h2>
-    <ul>
-      <li><a href="#problem-statement">1. Problem Statement</a></li>
-      <li><a href="#system-overview">2. System Overview</a></li>
-      <li><a href="#expected-outcome">3. Expected Outcome</a></li>
-      <li><a href="#key-challenges">4. Key Challenges</a></li>
-      <li><a href="#solution-architecture">5. Solution Architecture</a></li>
-      <li><a href="#development">6. Development</a></li>
-      <li><a href="#impact">7. Business Impact</a></li>
-    </ul>
-  </section>
-
-  <section id="problem-statement">
-    <h2>Problem Statement</h2>
-
-    <p>
-      Consider a global finance organization with more than 2,000 users relying on Oracle HFM for financial consolidation and reporting. Every month (especially during close) FP&A managers and analysts manually extract, validate, and reconcile data to meet tight executive reporting deadlines.
-    </p>
-
-    <p>
-      For the FP&A manager, it means late nights during close.
-      For the analyst, it means repetitive data pulls and version confusion.
-      For senior management, it means delayed or inconsistent reporting.
-      For the CFO, it means limited confidence in real-time performance visibility.
-    </p>
-
-    <p>
-      The result: valuable time spent gathering and validating data instead of analyzing it, increased risk of inconsistencies across regions, and limited visibility into real-time performance across the enterprise.
-    </p>
-  </section>
-
-  <section id="system-overview">
-    <h2>System Overview</h2>
-    <p>Hyperion Financial Management is a product by Oracle that is used to report on actuals.
-The system is accessed by users mostly via Excel, where an add-on called SmartView
-allows for retrieval of data from the system.</p>
-  </section>
-
-  <section id="expected-outcome">
-    <h2>Expected Outcome</h2>
-    <p>A globally accepted reporting solution that standardizes reporting and self service analytics.</p>
-  </section>
-
-  <section id="key-challenges">
-    <h2>Key Challenges</h2>
-    <p>Dashboard cannot tap into an Excel SmartView retrieve. Hierarchy structure for more than 2,000 legal entities is quite complex. To retrieve data, the user must provide values for eleven parameters. Data is then retrieved via a formula that points to the parameters.</p>
-
-    <ul>
-        <li>Example formula:<br>
-=ROUND(HsGetValue(INPUT!$B$17,&quot;Entity#&quot;&amp;$A$5&amp;&quot;;Scenario#&quot;&amp;AA$5&amp;&quot;;Period#&quot;&amp;
-AA$11&amp;&quot;;Year#&quot;&amp;AA$10&amp;&quot;;View#&quot;&amp;AA$6&amp;&quot;;Account#&quot;&amp;$A13&amp;&quot;;Custom1#&quot;&amp;$C13&amp;&quot;;Cu
-stom2#&quot;&amp;$D13&amp;&quot;;Custom3#&quot;&amp;$E13&amp;&quot;;Custom4#&quot;&amp;$F13&amp;&quot;;ICP#&quot;&amp;$B13&amp;&quot;;Value#&quot;&amp;$A
-$4&amp;&quot;;&quot;)/$C$1,0)/1000</li>
-    </ul>
-  </section>
-
-  <section id="solution-architecture">
-    <h2>Solution Architecture</h2>
-    <img src="../assets/project-assets/HFM_flowchart.png" alt="HFM Flowchart" width="1000" height="1000">
-  </section>
-
-  <section id="development">
-    <h2>Development</h2>
-    <p>Hierarchy for entities and accounts was flattened via two dataflows, then connected to a bulk extract of the system that pulls in [Eliminations]. A complex but robust logic was applied to take into account Eliminations at the parent level and aggregate up in the hierarchy ensuring that numbers are not double counted.</p>
-  </section>
-
-  <section id="impact">
-    <h2>Business Impact</h2>
-    <ul>
-      <li>Standardized financial reporting at the WHQ FP&A level.</li>
-      <li>Reduced manual data preparation during close cycles.</li>
-      <li>Enabled governed self-service analytics for global FP&A users.</li>
-      <li>Shifted reporting focus from data retrieval to performance analysis.</li>
-    </ul>
-  </section>
-  </div>
 
   <!-- Footer -->
   <footer id="footer">
+
     <div class="container">
+
       <!-- Social links -->
       <div class="social">
-        <a href="https://linkedin.com/in/lazodaniel" target="_blank"><img src="../assets/linkedin-icon.svg" alt="Linkedin"/></a>
+
+        <a
+          href="https://linkedin.com/in/lazodaniel"
+          target="_blank"
+        >
+          <img
+            src="../assets/linkedin-icon.svg"
+            alt="LinkedIn"
+          />
+        </a>
+
       </div>
 
+
       <!-- Attribution -->
-      <p>Copyright &copy; <span id="datee"></span> Daniel Lazo</p>
+      <p>
+        Copyright &copy; <span id="datee"></span> Daniel Lazo
+      </p>
+
     </div>
+
   </footer>
 
+
   <script src="../js/script.js"></script>
+
 </body>
+
 </html>

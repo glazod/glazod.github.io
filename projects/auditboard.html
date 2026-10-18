@@ -15,7 +15,9 @@
     <div class="container">
       <!-- Logo -->
       <h1 id="logo">
-        <a href="../index.html"><img src="../assets/logo.png" alt="Your Logo"/></a>
+        <a href="../index.html">
+          <img src="../assets/logo.png" alt="Your Logo"/>
+        </a>
       </h1>
 
       <!-- Navbar links -->
@@ -28,10 +30,12 @@
           <a
             class="nav-link btn btn-primary"
             href="../assets/lazo-daniel-resume.pdf"
-            >Resume <i class="fas fa-arrow-right"></i
-          ></a>
+          >
+            Resume <i class="fas fa-arrow-right"></i>
+          </a>
         </li>
       </ul>
+
       <div class="hamburger">
         <span class="bar"></span>
         <span class="bar"></span>
@@ -40,122 +44,260 @@
     </div>
   </nav>
 
+
   <div class="container article">
-  <h1>AuditBoard Issue Aging</h1>
-  <div class="meta">
-    <strong>Developed:</strong> 2023<br>
-    <strong>Last Updated:</strong> Q1 2025<br>
-    <strong>Annual Time Saved:</strong> ~1,600 hours<br>
+
+    <h1>AuditBoard Issue Aging</h1>
+
+    <div class="meta">
+      <strong>Developed:</strong> 2023<br>
     <strong>Annual Cost Savings:</strong> ~48,000 USD
+    </div>
+
+
+    <!-- Table of Contents -->
+    <section class="toc">
+      <h2>📑 Table of Contents</h2>
+
+      <ul>
+        <li><a href="#client-overview">1. Client Overview</a></li>
+        <li><a href="#problem-statement">2. Problem Statement</a></li>
+        <li><a href="#objectives-requirements">3. Objectives &amp; Requirements</a></li>
+        <li><a href="#solution-design">4. Solution Design</a></li>
+        <li><a href="#delivery-execution">5. Execution &amp; Delivery</a></li>
+      </ul>
+    </section>
+
+
+    <!-- Client Overview -->
+    <section id="client-overview">
+
+      <h2>Client Overview</h2>
+
+      <p>There are two clients for this project: the WHQ Controllership and Internal Audit teams of a Fortune 500 company.</p>
+
+      <p>
+        The WHQ Controllership and Internal Audit teams keep track of issues raised from audits or control assessments, and more importantly the action plans that correspond to these issues. The goal is to ensure that action plans are closed by their due date, and a special focus is given to aged overdue action plans.
+      </p>
+
+    </section>
+
+
+    <!-- Problem Statement -->
+    <section id="problem-statement">
+
+      <h2>Problem Statement</h2>
+
+      <p>
+        Monthly, the Chief Accounting Officer, the Company CFO, and the Board of Directors are presented with a report on the action plans arising from Internal Control assessments and Audit findings, wich a focus on Open Overdue Issues of High Impact and exceeding 30 Days past their due dates.
+      </p>
+
+      <p>
+        To extract, consolidate, and present the data on these reports, Controllership's various regional teams utilize AuditBoard's Action Plans and Issues reports. Data from the two reports is combined into one Excel spreadsheet, where verious lookups and calculations are performed to map the issues to their action plans. During month end, this process is done several times as data from the system is changing constantly and issue owners are working to close open overdue items.
+      </p>
+
+    </section>
+
+
+    <!-- Objectives & Requirements -->
+    <section id="objectives-requirements">
+
+      <h2>Objectives &amp; Requirements</h2>
+
+      <h3>Key Objectives</h3>
+
+      <p>
+        A single source of truth that is refreshed live from the system and which combines the issues and action plans module into one dashboard. At a glance, the user will be able to visualize issues by aging bucket, by segment, and SOX control level. The user should also be able to filter on several such as the Issue Impact, Issue Type, and Issue Status. The user should also be equally able to extract the combined data for their own ad-hoc analysis in Excel.
+      </p>
+
+      <h3>Personas</h3>
+      <p>There are five personas here: the C-suite, to which we allocate the CFO and CAE, Controllership leadership, Internal Audit ledership, Controllership team member, and Internal Audit staff member</p>
+
+      <h3>User Stories</h3>
+
+      <p>
+        <ul>As the CAE or CFO of the Organization, I would like to visualize the breakdown of overdue issues by segment and aging bucket.</ul>
+        <ul>As part of Controllership leadership, I would like to visualize the breakdown of overdue issues by segment and aging bucket, with the ability to filter on issues identified by Controllership</ul>
+        <ul>As part of Internal Audit leadership, I would like to visualize the breakdown of overdue issues by segment and aging bucket, with the ability to filter on issues identified by Internal Audit</ul>
+        <ul>As a Controllership team member, I would like to have the same ability as Controllership leadership, and the ability to drill down on the data to identify and follow up with the issue owners, and the ability to extract the data to perform additional ad-hoc analysis</ul>
+        <ul>As an Internal Audit staff auditor, I would like to have the same ability as Internal Audit leadership, and the ability to drill down on the data to identify and follow up with the issue owners, and the ability to extract the data to perform additional ad-hoc analysis</ul>
+      </p>
+
+      <h3>Challenges &amp; Tradeoffs</h3>
+      <ul>
+        <li>
+          Connection to database limited to DirectQuery mode.
+        </li>
+        <li>
+          Inability to create SQL views or transform data before ingestion.
+        </li>
+        <li>
+          No data dictionaries or data catalog available for reference.
+        </li>
+        <li>
+          Aging calculation and allocation buckets required pre-alignment from the business.
+        </li>
+      </ul>
+
+    </section>
+
+
+    <!-- Solution Design-->
+    <section id="solution-design">
+
+      <h2>Solution Design</h2>
+      
+      <h3>Data Exploration</h3>
+      <p>
+        As previously mentioned, we need to extract data from the Issues and Action Plans modules of AuditBoard. These datasets can be mapped via the 'Issue ID' field, which is present in both tables.</p>
+
+        <p>
+          A comprehensive data mapping exercise was conducted to translate user interface terminology into underlying database structures. This resulted in the creation of a functional data dictionary, ensuring consistent interpretation of issue status, due dates, ownership, and remediation progress.
+        </p>
+
+      <h3>Data Extraction</h3>
+
+      <p>
+        For the solution, we are leveraging AuditBoard's Analytics and Business Intelligence (ABI) PostreSQL database to tap into the system data via a database connector in Power BI.
+      </p>
+
+      <p>
+        While AuditBoard provides the ability to build custom dashboards within the system itself, the requirements mentioned earlier result in custom calculations that require a more customizable report.
+      </p>
+
+      <p>
+        Therefore, we will connect to the PostgreSQL database from Power BI Desktop using DirectQuery mode. From there, we will perform our transformations, build the data model, and output the needed visuals. Lastly, the Power BI file (.pbix) will be uploaded to the Analytics section of AuditBoard, where users can consume it. 
+      </p>
+
+      <h3>Transformations & the Semantic Model</h3>
+
+      <p>Once we can connect to the data, a series of transformations must take place within Power Query, followed by other considerations on the data model. A critical component here are the limitations of DirectQuery mode, as not transformations in Power Query or DAX calculations on the data model can be folded back to the database.</p>
+
+      
+      <p>We must also take into account that:
+        <ul>A one-to-many connection must be established between the issues and action plans tables, since one issue can have more than one action plan assigned.</ul>
+        <ul>The issue aging calculation must take into account the issue's latest Action Plan Due date, and consider that an issue is only closed once all its Action Plans are closed</ul>
+        <ul>Since once issue can affect more than one segment, a new field must be created to assign issues to only one responsible party</ul>
+      </p>
+
+    </section>
+
+      <h3>Solution Architecture</h3>
+
+      <p>
+        The solution architecture prioritized long-term sustainability. Rather than embedding hard-coded groupings or static logic (e.g., entity-to-region mappings), the model was designed to minimize
+        future maintenance as organizational structures evolve. This approach reduced dependency on manual formula updates and preserved downstream calculation integrity.
+      </p>
+
+
+      <img
+        src="../assets/project-assets/auditboard_flowchart.png"
+        alt="AuditBoard Flowchart"
+        width="1000"
+        height="1000"
+      >
+
+      <h3>Data Validation</h3>
+      <p>Several exercises were carried out for data validation, before and throughout User Acceptance Testing. An Excel template was created to do the quick validations as data was refreshed in the weeks that followed deployment.</p>
+
+    </section>
+
+
+    <!-- Delivery & Execution -->
+    <section id="delivery-execution">
+
+      <h2>Execution &amp; Delivery</h2>
+      In this section, let's discuss what it takes to execute on the defined solution, with a focus on delivering effectively, on time, and per the user's requirement and expectations while aligning to the pre-established definition of done and avoiding scope creep.
+
+      <h3>Project Management Approach</h3>
+
+      <p>
+        I followed the CRISP-DM framework and adopted an Agile approach for this solution, limiting the project to 3 sprints with just one developer assigned.
+      </p>
+
+      <h3>User Acceptance Testing</h3>
+      <p>
+        During UAT (Sprint 3 / Weeks 5-6), stakeholder feedback led to refinement of ownership attribution. A new “Remediation Responsibility” field was introduced to assign clear accountability to a single responsible
+        party per issue, replacing fragmented segment-based ownership and improving governance transparency.
+      </p>
+
+      <h3>Hypercare</h3>
+      <p>Hypercare was carried out by the Internal Audit Data Analytics team. Knowledge Transfer did not take place as ownership remained with the developer.</p>
+
+    </section>
+
+
+    <!-- Outcomes -->
+    <section id="outcomes">
+
+      <h2>Outcomes</h2>
+
+      <ul>
+
+        <li>
+          Saved approximately 1,600 hours annually by eliminating manual issue tracking and reconciliation processes across multiple teams.
+        </li>
+
+        <li>
+          Generated an estimated ~$48,000 in annual cost savings through automation and standardized reporting.
+        </li>
+
+        <li>
+          Provided Controllers and Audit leadership with real-time visibility into overdue issues across entities and segments.
+        </li>
+
+        <li>
+          Standardized aging logic and ownership attribution, reducing ambiguity in remediation accountability.
+        </li>
+
+        <li>
+          Improved governance by introducing a structured remediation responsibility model, replacing fragmented segment ownership.
+        </li>
+
+        <li>
+          Established a scalable data model capable of adapting to organizational changes without recurring manual rework.
+        </li>
+
+      </ul>
+
+      <p>
+        Beyond time savings, the solution strengthened accountability and transparency across the issue remediation lifecycle, shifting the process from reactive follow-up to proactive oversight.
+      </p>
+
+    </section>
+
   </div>
 
-  <section class="toc">
-    <h2>📑 Table of Contents</h2>
-    <ul>
-      <li><a href="#system-overview">1. System Overview</a></li>
-      <li><a href="#problem-statement">2. Problem Statement</a></li>
-      <li><a href="#expected-outcome">3. Expected Outcome</a></li>
-      <li><a href="#key-challenges">4. Key Challenges</a></li>
-      <li><a href="#solution-architecture">5. Solution Architecture</a></li>
-      <li><a href="#development">6. Development</a></li>
-      <li><a href="#impact">7. Impact</a></li>
-    </ul>
-  </section>
-
-  <section id="system-overview">
-    <h2>System Overview</h2>
-    <p>AuditBoard is a cloud ERP used by Controllership and Internal Audit to track issues raised from SOX and Audit reviews. </p>
-  </section>
-
-  <section id="problem-statement">
-    <h2>Problem Statement</h2>
-    <p>Controllers have limited visibility into open overdue issues.</p>
-  </section>
-
-  <section id="expected-outcome">
-    <h2>Expected Outcome</h2>
-    <p>Controllers are able to track aged overdue issues by aging bucket and segment.</p>
-  </section>
-
-  <section id="key-challenges">
-    <h2>Key Challenges</h2>
-    <ul>
-        <li>Connection to database limited to DirectQuery mode</li>
-        <li>Inability to create SQL views or transform data before ingestion</li>
-        <li>No data dictionaries or data catalog available for reference</li>
-        <li>Tight five-week timeline with 1 FTE / 100 available development hours</li>
-        <li>Aging calculation and allocation buckets requires pre-alignment from the business</li>
-    </ul>
-  </section>
-
-  <section id="solution-architecture">
-    <h2>Solution Architecture</h2>
-    <img src="../assets/project-assets/auditboard_flowchart.png" alt="AuditBoard Flowchart" width="1000" height="1000">
-  </section>
-
-  <section id="development">
-    <h2>Development Approach</h2>
-
-    <p>
-      Development began with structured data exploration and alignment with business stakeholders to clearly define aging logic, ownership attribution, and reporting expectations. Given the absence of a data catalog and the constraints of DirectQuery mode, establishing semantic clarity across system fields was critical.
-    </p>
-
-    <p>
-      A comprehensive data mapping exercise was conducted to translate user interface terminology into underlying database structures. This resulted in the creation of a functional data dictionary, ensuring consistent interpretation of issue status, due dates, ownership, and remediation progress.
-    </p>
-
-    <p>
-      The solution architecture prioritized long-term sustainability. Rather than embedding hard-coded groupings or static logic (e.g., entity-to-region mappings), the model was designed to minimize future maintenance as organizational structures evolve. This approach reduced dependency on manual formula updates and preserved downstream calculation integrity.
-    </p>
-
-    <p>
-      Data transformations were executed within DirectQuery limitations, with Power Query used where feasible and DAX measures developed for calculations requiring dynamic evaluation — including the issue aging logic:
-    </p>
-
-    <ul>
-      <li><strong>Issue Aging</strong> = Today’s Date – Latest Action Plan Due Date</li>
-    </ul>
-
-    <p>
-      In cases where multiple action plans existed for a single issue, the model dynamically selected the latest due date to ensure accurate aging representation.
-    </p>
-
-    <p>
-      During UAT (Weeks 3–5), stakeholder feedback led to refinement of ownership attribution. A new “Remediation Responsibility” field was introduced to assign clear accountability to a single responsible party per issue, replacing fragmented segment-based ownership and improving governance transparency.
-    </p>
-  </section>
-
-  <section id="impact">
-    <h2>Business Impact</h2>
-
-    <ul>
-      <li>Saved approximately 1,600 hours annually by eliminating manual issue tracking and reconciliation processes.</li>
-      <li>Generated an estimated ~$48,000 in annual cost savings through automation and standardized reporting.</li>
-      <li>Provided Controllers and Audit leadership with real-time visibility into overdue issues across entities and segments.</li>
-      <li>Standardized aging logic and ownership attribution, reducing ambiguity in remediation accountability.</li>
-      <li>Improved governance by introducing a structured remediation responsibility model, replacing fragmented segment ownership.</li>
-      <li>Established a scalable data model capable of adapting to organizational changes without recurring manual rework.</li>
-    </ul>
-
-    <p>
-      Beyond time savings, the solution strengthened accountability and transparency across the issue remediation lifecycle — shifting the process from reactive follow-up to proactive oversight.
-    </p>
-  </section>
-  </div>
 
   <!-- Footer -->
   <footer id="footer">
+
     <div class="container">
+
       <!-- Social links -->
       <div class="social">
-        <a href="https://linkedin.com/in/lazodaniel" target="_blank"><img src="../assets/linkedin-icon.svg" alt="Linkedin"/></a>
+        <a
+          href="https://linkedin.com/in/lazodaniel"
+          target="_blank"
+        >
+          <img
+            src="../assets/linkedin-icon.svg"
+            alt="LinkedIn"
+          />
+        </a>
       </div>
 
       <!-- Attribution -->
-      <p>Copyright &copy; <span id="datee"></span> Daniel Lazo</p>
+      <p>
+        Copyright &copy; <span id="datee"></span> Daniel Lazo
+      </p>
+
     </div>
+
   </footer>
 
+
   <script src="../js/script.js"></script>
+
 </body>
 </html>
