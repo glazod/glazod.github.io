@@ -1,11 +1,16 @@
-/* ?This is where reusable styling of this template will be. 
-   !Will contain things like:
-   * Button styling
-   * Background color styling
-   * padding and margin
+
+/* Reusable styling:
+   - Containers
+   - Buttons
+   - Backgrounds
+   - Spacing
+   - Project cards
+   - Article pages
 */
 
+/* Global Container */
 .container {
+  width: 100%;
   max-width: var(--width-medium);
   margin: 0 auto;
   padding: 1rem 2rem;
@@ -40,12 +45,11 @@ h2::selection {
   color: var(--bg-primary);
 }
 
-/* add hover to resume button */
 .btn-primary:hover {
   background: var(--secondary-color);
 }
 
-/* Dark mode toggle */
+/* Dark Mode Toggle */
 #switch {
   display: none;
 }
@@ -58,7 +62,7 @@ h2::selection {
 }
 
 .toggle-icons > img {
-  transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  transition: 0.6s cubic-bezier(0.23, 0.32, 1);
   width: 30px;
 }
 
@@ -105,13 +109,13 @@ h2::selection {
   max-width: 700px;
 }
 
-/* Section call-to-action button wrapper (home page section previews) */
+/* Home Page Section Previews */
 .section-cta {
   text-align: center;
   margin-top: 2rem;
 }
 
-/* Full listing pages (projects.html, articles.html) */
+/* Listing Pages */
 .article-list {
   margin-top: 8rem;
 }
@@ -120,7 +124,7 @@ h2::selection {
   margin: 2rem 0;
 }
 
-/* Project cards */
+/* Project Cards */
 .card {
   padding: 1rem;
   background: var(--card-background);
@@ -150,42 +154,42 @@ h2::selection {
   opacity: 1;
 }
 
-/* Media Queries */
-@media (max-width: 768px) {
-  .header-container {
-    margin-top: 5rem;
-    text-align: center;
-  }
-
-  .content-text h2 {
-    font-size: 2.5rem;
-  }
-}
-
 .card-link {
   position: absolute;
-  inset: 0;        /* makes it cover the entire card */
+  inset: 0;
 }
 
 .project-info {
   position: relative;
-  z-index: 2;      /* ensures text sits above clickable layer */
+  z-index: 2;
   pointer-events: none;
 }
 
-/* Article content (project case studies & articles) */
-.article {
-  margin-top: 8rem;
-  padding-bottom: 4rem;
+/* =========================================
+   ARTICLE PAGES
+   Project Case Studies & Articles
+   ========================================= */
+
+/* Main Article Container */
+.container.article {
+  width: 100%;
+  max-width: 900px;
+  margin: 8rem auto 0;
+  padding: 1rem 2rem 4rem;
 }
 
+/* Keep All Article Content Aligned */
 .article p,
-.article > ul,
-.article section > ul,
-.article .meta {
-  max-width: var(--width-small);
+.article ul,
+.article .meta,
+.article .toc,
+.article h1,
+.article h2,
+.article h3 {
+  max-width: none;
 }
 
+/* Article Headings */
 .article h1 {
   font-size: 2rem;
   margin-bottom: 0.3rem;
@@ -203,10 +207,12 @@ h2::selection {
   margin-bottom: 0.5rem;
 }
 
+/* Article Paragraphs */
 .article p {
   margin-bottom: 1rem;
 }
 
+/* Article Lists */
 .article ul {
   list-style: disc;
   padding-left: 1.5rem;
@@ -217,6 +223,7 @@ h2::selection {
   margin-bottom: 0.4rem;
 }
 
+/* Article Images */
 .article img {
   max-width: 100%;
   height: auto;
@@ -225,17 +232,21 @@ h2::selection {
   display: block;
 }
 
+/* Article Metadata */
 .article .meta {
   font-size: 0.9rem;
   opacity: 0.7;
   margin-bottom: 2rem;
 }
 
+/* Article Sections */
 .article section {
   margin-top: 2rem;
 }
 
+/* Table of Contents */
 .article .toc {
+  width: 100%;
   background: var(--card-background);
   border-radius: 8px;
   padding: 1.5rem 2rem;
@@ -251,6 +262,10 @@ h2::selection {
   padding-left: 0;
 }
 
+.article .toc li {
+  margin-bottom: 0.4rem;
+}
+
 .article .toc a {
   color: var(--primary-color);
   font-weight: var(--weight-semibold);
@@ -260,6 +275,7 @@ h2::selection {
   text-decoration: underline;
 }
 
+/* Article Tags */
 .article .article-tag {
   display: inline-block;
   background: var(--primary-color);
@@ -270,8 +286,45 @@ h2::selection {
   margin-right: 0.5rem;
 }
 
+/* Code Blocks */
+.article pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 1rem;
+  border-radius: 8px;
+  background: var(--card-background);
+}
+
+/* =========================================
+   RESPONSIVE STYLING
+   ========================================= */
+
 @media (max-width: 768px) {
-  .article {
-    margin-top: 6rem;
+
+  .header-container {
+    margin-top: 5rem;
+    text-align: center;
   }
+
+  .content-text h2 {
+    font-size: 2.5rem;
+  }
+
+  .container.article {
+    margin-top: 6rem;
+    padding: 1rem 1.25rem 3rem;
+  }
+
+  .article .toc {
+    padding: 1.25rem;
+  }
+
+  .article h1 {
+    font-size: 1.75rem;
+  }
+
+  .article h2 {
+    font-size: 1.25rem;
+  }
+
 }

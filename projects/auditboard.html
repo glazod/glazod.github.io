@@ -175,9 +175,11 @@
 
       
       <p>We must also take into account that:
-        <ul>A one-to-many connection must be established between the issues and action plans tables, since one issue can have more than one action plan assigned.</ul>
-        <ul>The issue aging calculation must take into account the issue's latest Action Plan Due date, and consider that an issue is only closed once all its Action Plans are closed</ul>
-        <ul>Since once issue can affect more than one segment, a new field must be created to assign issues to only one responsible party</ul>
+        <ul>
+        <li>A one-to-many connection must be established between the issues and action plans tables, since one issue can have more than one action plan assigned.</li>
+        <li>The issue aging calculation must take into account the issue's latest Action Plan Due date, and consider that an issue is only closed once all its Action Plans are closed</li>
+        <li>Since once issue can affect more than one segment, a new field must be created to assign issues to only one responsible party</li>
+        </ul>
       </p>
 
     </section>
@@ -199,9 +201,6 @@
 
       <h3>Data Validation</h3>
       <p>Several exercises were carried out for data validation, before and throughout User Acceptance Testing. An Excel template was created to do the quick validations as data was refreshed in the weeks that followed deployment.</p>
-
-    </section>
-
 
     <!-- Delivery & Execution -->
     <section id="delivery-execution">
