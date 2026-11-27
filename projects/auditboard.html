@@ -184,20 +184,23 @@
 
     </section>
 
-      <h3>Solution Architecture</h3>
+      <section id="solution-architecture">
+        <h3>Solution Architecture</h3>
 
       <p>
         The solution architecture prioritized long-term sustainability. Rather than embedding hard-coded groupings or static logic (e.g., entity-to-region mappings), the model was designed to minimize
         future maintenance as organizational structures evolve. This approach reduced dependency on manual formula updates and preserved downstream calculation integrity.
       </p>
-
-
-      <img
-        src="../assets/project-assets/auditboard_flowchart.png"
-        alt="AuditBoard Flowchart"
-        width="1000"
-        height="1000"
-      >
+      
+        <div class="architecture-diagram">
+      
+          <img
+            class="architecture-light"
+            src="../assets/drawio_AuditBoard_Issue_Aging.svg"
+            alt="Solution Architecture">
+      
+        </div>
+      </section>
 
       <h3>Data Validation</h3>
       <p>Several exercises were carried out for data validation, before and throughout User Acceptance Testing. An Excel template was created to do the quick validations as data was refreshed in the weeks that followed deployment.</p>
